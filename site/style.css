@@ -162,16 +162,15 @@
   --ease-press: cubic-bezier(0.2, 0.8, 0.2, 1);
   --ease-stamp: cubic-bezier(0.22, 1.12, 0.36, 1);
   --dur-press: 120ms;
-  --dur-feed: 540ms;
+  --dur-feed: 1000ms;       /* вся подача бумаги одного чека */
   --dur-line: 220ms;
   --stagger-line: 52ms;
-  --dur-feed-step: 140ms;   /* один рывок подачи бумаги на строку */
-  --print-tick: 16ms;       /* шаг печатающей головки */
-  --print-chars: 2;         /* сколько букв за шаг */
-  --print-line-pause: 45ms; /* пауза между строками */
-  --delay-astana: 110ms;
+  --feed-step: 3px;         /* один шаг мотора = ряд точек */
+  --dur-cut: 200ms;         /* качок после ножа */
+  --stamp-wait: 110ms;      /* пауза перед большим штампом */
+  --delay-astana: 90ms;     /* итого: 90 + 1000 + 110 + 300 = 1,5 с */
   --dur-vac-stamp: 260ms;
-  --dur-stamp: 360ms;
+  --dur-stamp: 300ms;
   --dur-sheet: 340ms;
   --dur-roll: 460ms;
 }
@@ -488,9 +487,6 @@ h1 {
   clip-path: inset(0 -40px calc(100% - var(--reveal, 0px)) -40px);
 }
 
-.receipt.feeding {
-  transition: clip-path var(--dur-feed-step) var(--ease-print);
-}
 
 .receipt.done {
   clip-path: inset(0 -40px -40px -40px);
@@ -514,9 +510,6 @@ h1 {
 }
 
 /* Подача бумаги из щели (Главный вау-эффект: фаза 1 + построчная печать фаза 2) */
-.r-line {
-  opacity: 0;
-}
 
 /* Вывод словами проявляется, когда чеки допечатаны */
 #verdict {
@@ -528,9 +521,40 @@ h1 {
   transform: translateY(4px);
 }
 
-.r-line.on {
-  opacity: 1;
-  transition: opacity var(--dur-line) var(--ease-print);
+/* Нож отрезал чек: бумага чуть проседает и качается на щели */
+.receipt.cut {
+  transform-origin: 50% 0;
+  animation: paper-cut var(--dur-cut) var(--ease-print);
+}
+
+@keyframes paper-cut {
+  0% { transform: translateY(0) rotate(0); }
+  35% { transform: translateY(3px) rotate(-0.7deg); }
+  70% { transform: translateY(1px) rotate(0.35deg); }
+  100% { transform: translateY(0) rotate(0); }
+}
+
+/* Лампочка на принтере мигает, пока идёт печать */
+.slot::after {
+  content: "";
+  position: absolute;
+  right: 14px;
+  top: 4px;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #6c7a63;
+  box-shadow: inset 0 1px 1px rgba(0, 0, 0, 0.35);
+}
+
+.stage:has(.printing) .slot::after {
+  background: #4fd27a;
+  box-shadow: 0 0 6px 1px rgba(79, 210, 122, 0.8);
+  animation: led-blink 160ms steps(2, jump-none) infinite;
+}
+
+@keyframes led-blink {
+  to { opacity: 0.35; }
 }
 
 /* Панорамы городов из site/assets/*.svg */

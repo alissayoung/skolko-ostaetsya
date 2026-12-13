@@ -233,7 +233,7 @@
       return;
     }
     const start = performance.now();
-    const duration = 460;
+    const duration = cssNum("--dur-roll", 460);
     function step(now) {
       const k = Math.min((now - start) / duration, 1);
       const eased = 1 - Math.pow(1 - k, 3);
@@ -251,73 +251,50 @@
     return Number.isFinite(v) ? v : fallback;
   };
 
+  /* Как настоящий термопринтер: головка неподвижна и печатает сразу всю строку точек,
+     шаговый мотор выталкивает бумагу мелкими рывками, в конце нож отрезает чек.
+     Поэтому текст не «набирается», а выходит уже напечатанным, ряд точек за рядом. */
   function printOne(rec, delay, token) {
     return new Promise((resolve) => {
       const lines = [...rec.querySelectorAll(".r-line")];
       const recTop = rec.getBoundingClientRect().top;
-      // Замеряем строки ДО того, как спрятать текст, и фиксируем высоту, чтобы ничего не прыгало
-      const bottoms = lines.map((l) => {
-        const box = l.getBoundingClientRect();
-        l.style.minHeight = box.height + "px";
-        return Math.ceil(box.bottom - recTop + 4);
-      });
-      // Текст каждой строки снимаем и потом печатаем обратно по буквам.
-      // [data-notype] не печатается: итог докручивается, штамп ставится.
-      const jobs = lines.map((l) => {
-        const walker = document.createTreeWalker(l, NodeFilter.SHOW_TEXT, {
-          acceptNode: (n) => (n.parentElement.closest("[data-notype]") ? NodeFilter.FILTER_REJECT : NodeFilter.FILTER_ACCEPT),
-        });
-        const nodes = [];
-        let n;
-        while ((n = walker.nextNode())) {
-          if (n.nodeValue.trim()) { nodes.push([n, n.nodeValue]); n.nodeValue = ""; }
-        }
-        return nodes;
-      });
+      const height = rec.getBoundingClientRect().height;
+      const tops = lines.map((l) => l.getBoundingClientRect().top - recTop + 6);
 
-      rec.classList.remove("done", "feeding");
+      rec.classList.remove("done", "cut");
       rec.style.setProperty("--reveal", "0px");
-      void rec.offsetWidth;
-      rec.classList.add("feeding");
+      lines.forEach((l) => l.classList.remove("on"));
 
-      const tickMs = cssNum("--print-tick", 16);
-      const perTick = cssNum("--print-chars", 2);
-      const linePause = cssNum("--print-line-pause", 45);
-      let li = 0;
+      const feedMs = cssNum("--dur-feed", 1000);
+      const stepPx = cssNum("--feed-step", 3);
+      let started = 0;
+      let lastStep = -1;
 
-      const nextLine = () => {
+      const frame = (now) => {
         if (token !== printToken) return resolve(false);
-        if (li >= lines.length) {
-          rec.classList.remove("feeding");
-          rec.classList.add("done");
-          return resolve(true);
+        if (!started) started = now;
+        const k = Math.min((now - started) / feedMs, 1);
+        // мотор разгоняется и тормозит, но двигается только целыми шагами
+        const eased = k < 0.5 ? 2 * k * k : 1 - Math.pow(-2 * k + 2, 2) / 2;
+        const step = Math.floor((eased * height) / stepPx);
+        if (step !== lastStep) {
+          lastStep = step;
+          const px = step * stepPx;
+          rec.style.setProperty("--reveal", px + "px");
+          lines.forEach((l, i) => {
+            if (!l.classList.contains("on") && px >= tops[i]) {
+              l.classList.add("on");
+              const total = l.querySelector("[data-to]");
+              if (total) rollTotal(total);
+            }
+          });
         }
-        const line = lines[li];
-        const nodes = jobs[li];
-        rec.style.setProperty("--reveal", bottoms[li] + "px"); // рывок бумаги
-        line.classList.add("on");
-        const total = line.querySelector("[data-to]");
-        if (total) rollTotal(total);
-        li += 1;
-
-        let ni = 0;
-        let ci = 0;
-        const tick = () => {
-          if (token !== printToken) return resolve(false);
-          let budget = perTick;
-          while (budget > 0 && ni < nodes.length) {
-            const [node, full] = nodes[ni];
-            ci += 1;
-            node.nodeValue = full.slice(0, ci);
-            budget -= 1;
-            if (ci >= full.length) { ni += 1; ci = 0; }
-          }
-          if (ni < nodes.length) timers.push(setTimeout(tick, tickMs));
-          else timers.push(setTimeout(nextLine, linePause));
-        };
-        tick();
+        if (k < 1) return requestAnimationFrame(frame);
+        lines.forEach((l) => l.classList.add("on"));
+        rec.classList.add("done", "cut"); // нож: зубчатый край и лёгкий качок
+        resolve(true);
       };
-      timers.push(setTimeout(nextLine, delay));
+      timers.push(setTimeout(() => requestAnimationFrame(frame), delay));
     });
   }
 
@@ -356,14 +333,16 @@
     });
 
     const token = ++printToken;
+    box.classList.add("printing");
     const verdictEl = $("#verdict");
     verdictEl.classList.add("verdict--wait");
     const printed = reducedMotion()
       ? Promise.resolve(showAllAtOnce())
       : Promise.all([
-          printOne($("#r-kok"), 60, token),
-          printOne($("#r-ast"), 60 + cssNum("--delay-astana", 110), token),
+          printOne($("#r-kok"), 0, token),
+          printOne($("#r-ast"), cssNum("--delay-astana", 90), token),
         ]);
+    printed.then(() => { if (token === printToken) box.classList.remove("printing"); });
 
     if (!a || !b) {
       stamp.style.visibility = "hidden";
@@ -394,7 +373,7 @@
         timers.push(setTimeout(() => {
           stamp.classList.add("on");
           stage.setAttribute("aria-busy", "false");
-        }, reducedMotion() ? 0 : 160));
+        }, reducedMotion() ? 0 : cssNum("--stamp-wait", 120)));
       });
       verdictParts.push(t.vMoney(t.cityIn[winner], fmt(Math.abs(diff)) + "\u00a0₸"));
     }
