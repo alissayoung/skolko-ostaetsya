@@ -1,0 +1,1400 @@
+/* ==========================================================================
+   Шрифты: локальные .woff2 с поддержкой казахского (cyrillic-ext), без CDN
+   ========================================================================== */
+@font-face {
+  font-family: "JB";
+  font-weight: 500;
+  font-display: swap;
+  src: url("fonts/jetbrains-mono-cyrillic-ext-500-normal.woff2") format("woff2");
+  unicode-range: U+0460-052F, U+1C80-1C8A, U+20B4, U+2DE0-2DFF, U+A640-A69F, U+FE2E-FE2F;
+}
+@font-face {
+  font-family: "JB";
+  font-weight: 500;
+  font-display: swap;
+  src: url("fonts/jetbrains-mono-cyrillic-500-normal.woff2") format("woff2");
+  unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116;
+}
+@font-face {
+  font-family: "JB";
+  font-weight: 500;
+  font-display: swap;
+  src: url("fonts/jetbrains-mono-latin-ext-500-normal.woff2") format("woff2");
+  unicode-range: U+0100-02BA, U+20A0-20AB, U+20AD-20C0;
+}
+@font-face {
+  font-family: "JB";
+  font-weight: 500;
+  font-display: swap;
+  src: url("fonts/jetbrains-mono-latin-500-normal.woff2") format("woff2");
+  unicode-range: U+0000-00FF, U+2000-206F, U+2116, U+2212;
+}
+@font-face {
+  font-family: "JB";
+  font-weight: 800;
+  font-display: swap;
+  src: url("fonts/jetbrains-mono-cyrillic-ext-800-normal.woff2") format("woff2");
+  unicode-range: U+0460-052F, U+1C80-1C8A, U+20B4, U+2DE0-2DFF, U+A640-A69F, U+FE2E-FE2F;
+}
+@font-face {
+  font-family: "JB";
+  font-weight: 800;
+  font-display: swap;
+  src: url("fonts/jetbrains-mono-cyrillic-800-normal.woff2") format("woff2");
+  unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116;
+}
+@font-face {
+  font-family: "JB";
+  font-weight: 800;
+  font-display: swap;
+  src: url("fonts/jetbrains-mono-latin-ext-800-normal.woff2") format("woff2");
+  unicode-range: U+0100-02BA, U+20A0-20AB, U+20AD-20C0;
+}
+@font-face {
+  font-family: "JB";
+  font-weight: 800;
+  font-display: swap;
+  src: url("fonts/jetbrains-mono-latin-800-normal.woff2") format("woff2");
+  unicode-range: U+0000-00FF, U+2000-206F, U+2116, U+2212;
+}
+@font-face {
+  font-family: "MR";
+  font-weight: 500;
+  font-display: swap;
+  src: url("fonts/manrope-cyrillic-ext-500-normal.woff2") format("woff2");
+  unicode-range: U+0460-052F, U+1C80-1C8A, U+20B4, U+2DE0-2DFF, U+A640-A69F, U+FE2E-FE2F;
+}
+@font-face {
+  font-family: "MR";
+  font-weight: 500;
+  font-display: swap;
+  src: url("fonts/manrope-cyrillic-500-normal.woff2") format("woff2");
+  unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116;
+}
+@font-face {
+  font-family: "MR";
+  font-weight: 500;
+  font-display: swap;
+  src: url("fonts/manrope-latin-500-normal.woff2") format("woff2");
+  unicode-range: U+0000-00FF, U+2000-206F, U+2212;
+}
+@font-face {
+  font-family: "MR";
+  font-weight: 700;
+  font-display: swap;
+  src: url("fonts/manrope-cyrillic-ext-800-normal.woff2") format("woff2");
+  unicode-range: U+0460-052F, U+1C80-1C8A, U+20B4, U+2DE0-2DFF, U+A640-A69F, U+FE2E-FE2F;
+}
+@font-face {
+  font-family: "MR";
+  font-weight: 700;
+  font-display: swap;
+  src: url("fonts/manrope-cyrillic-800-normal.woff2") format("woff2");
+  unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116;
+}
+@font-face {
+  font-family: "MR";
+  font-weight: 700;
+  font-display: swap;
+  src: url("fonts/manrope-latin-800-normal.woff2") format("woff2");
+  unicode-range: U+0000-00FF, U+2000-206F, U+2212;
+}
+
+/* ==========================================================================
+   Дизайн-токены: цвета, шрифты, отступы, радиусы и длительности анимаций
+   ========================================================================== */
+:root {
+  /* Палитра кассового прилавка */
+  --bg-top: #e3ebe1;
+  --bg-bot: #8fb3a4;
+  --lamp: rgba(255, 238, 200, 0.84);
+  --paper: #fbf7ec;
+  --paper-edge: #ede4cf;
+  --paper-line: #b9b09b;
+  --ink: #222c28;
+  --ink-soft: #4e5954;
+  --ink-lead: #2d3934;
+
+  /* Цвета городов и акценты */
+  --kok: #0a5c50;
+  --ast: #1d3fb8;
+  --cta: #1d3fb8;
+  --cta-lip: #122878;
+  --stamp: #b33220;
+  --neg: #8a2b1d;
+  --tape: #e2a72e;
+  --tape-ink: #262015;
+
+  /* Латунь щели принтера */
+  --brass-1: #dec28a;
+  --brass-2: #9c7a43;
+  --brass-3: #684d22;
+  --slot-mouth: #261d10;
+
+  /* Клавиши кассы */
+  --key-top: #fffdf6;
+  --key-bot: #efe6d1;
+  --key-lip: #b6a786;
+  --key-active-top: #374640;
+  --key-active-bot: #222c28;
+  --key-active-lip: #0f1512;
+
+  /* Типографика */
+  --font-ui: "MR", system-ui, -apple-system, "Segoe UI", Roboto, "JB", sans-serif;
+  --font-mono: "JB", ui-monospace, "Cascadia Mono", Consolas, monospace;
+
+  /* Отступы и радиусы */
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 22px;
+  --space-6: 32px;
+  --radius-sm: 6px;
+  --radius-key: 9px;
+  --radius-cta: 13px;
+  --radius-sheet: 18px;
+  --radius-pill: 999px;
+
+  /* Длительности и кривые движения (только transform / opacity) */
+  --ease-print: cubic-bezier(0.18, 0.86, 0.24, 1);
+  --ease-press: cubic-bezier(0.2, 0.8, 0.2, 1);
+  --ease-stamp: cubic-bezier(0.22, 1.12, 0.36, 1);
+  --dur-press: 120ms;
+  --dur-feed: 540ms;
+  --dur-line: 220ms;
+  --stagger-line: 52ms;
+  --delay-astana: 110ms;
+  --dur-vac-stamp: 260ms;
+  --dur-stamp: 360ms;
+  --dur-sheet: 340ms;
+  --dur-roll: 460ms;
+}
+
+/* ==========================================================================
+   База и доступность (R-32, R-39)
+   ========================================================================== */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html,
+body {
+  min-height: 100%;
+}
+
+body {
+  font-family: var(--font-ui);
+  color: var(--ink);
+  -webkit-font-smoothing: antialiased;
+  background:
+    radial-gradient(60vmax 42vmax at 52% 44%, var(--lamp), transparent 62%),
+    linear-gradient(180deg, var(--bg-top) 0%, var(--bg-bot) 100%);
+  background-attachment: fixed;
+  overflow-x: hidden;
+}
+
+button,
+input,
+select {
+  font: inherit;
+  color: inherit;
+}
+
+button,
+select,
+label[for],
+[role="button"] {
+  cursor: pointer;
+}
+
+button {
+  border: 0;
+  background: none;
+}
+
+button:disabled {
+  cursor: not-allowed;
+  opacity: 0.72;
+}
+
+:focus-visible {
+  outline: 3px solid var(--ast);
+  outline-offset: 3px;
+  border-radius: var(--radius-sm);
+}
+
+/* ==========================================================================
+   Каркас первого экрана (Mobile-first: 390x844, кнопка видна без прокрутки)
+   ========================================================================== */
+.app {
+  position: relative;
+  max-width: 1180px;
+  margin: 0 auto;
+  padding: var(--space-3) var(--space-4) calc(92px + env(safe-area-inset-bottom));
+}
+
+.desk {
+  display: block;
+}
+
+/* Шапка */
+.top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+}
+
+.logo {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  font-weight: 700;
+  font-size: 15px;
+  letter-spacing: -0.015em;
+}
+
+.logo-mark {
+  width: 18px;
+  height: 22px;
+  background: var(--paper);
+  border-radius: 2px 2px 0 0;
+  position: relative;
+  box-shadow: 0 2px 0 rgba(0, 0, 0, 0.1);
+}
+
+.logo-mark::before {
+  content: "";
+  position: absolute;
+  left: 4px;
+  right: 4px;
+  top: 5px;
+  height: 2px;
+  background: var(--ink);
+  box-shadow: 0 5px 0 var(--kok), 0 10px 0 var(--stamp);
+}
+
+.logo-mark::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -4px;
+  height: 4px;
+  background:
+    linear-gradient(135deg, var(--paper) 50%, transparent 0) 0 0 / 6px 4px repeat-x,
+    linear-gradient(225deg, var(--paper) 50%, transparent 0) 0 0 / 6px 4px repeat-x;
+}
+
+.lang {
+  display: flex;
+  background: rgba(255, 255, 255, 0.68);
+  border: 1px solid rgba(34, 44, 40, 0.16);
+  border-radius: var(--radius-pill);
+  padding: 3px;
+  font: 800 12px var(--font-mono);
+  letter-spacing: 0.04em;
+}
+
+.lang button {
+  min-width: 44px;
+  min-height: 36px;
+  padding: 6px 11px;
+  border-radius: var(--radius-pill);
+  color: var(--ink);
+  transition: background-color var(--dur-press) var(--ease-press), color var(--dur-press) var(--ease-press);
+}
+
+.lang button:hover:not([aria-pressed="true"]) {
+  background: rgba(34, 44, 40, 0.09);
+}
+
+.lang button[aria-pressed="true"] {
+  background: var(--ink);
+  color: var(--paper);
+}
+
+/* Заголовок */
+.head {
+  margin: 10px 0 10px;
+  max-width: 620px;
+}
+
+h1 {
+  font-weight: 700;
+  font-size: clamp(24px, 6.2vw, 44px);
+  line-height: 1.03;
+  letter-spacing: -0.03em;
+}
+
+.lead {
+  margin-top: 6px;
+  color: var(--ink-lead);
+  font-size: clamp(13.5px, 3.5vw, 16.5px);
+  line-height: 1.38;
+  max-width: 500px;
+}
+
+/* ==========================================================================
+   Клавиши кассы (Мелкий эффект 1: физическое нажатие)
+   ========================================================================== */
+.keys-wrap {
+  margin: 0 calc(var(--space-4) * -1);
+}
+
+.keys {
+  display: flex;
+  gap: 8px;
+  overflow-x: auto;
+  scrollbar-width: none;
+  padding: 3px var(--space-4) 9px;
+  scroll-snap-type: x proximity;
+}
+
+.keys::-webkit-scrollbar {
+  display: none;
+}
+
+.key {
+  flex: 0 0 auto;
+  min-height: 44px;
+  scroll-snap-align: start;
+  font: 800 12.5px var(--font-mono);
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+  padding: 10px 13px 11px;
+  border-radius: var(--radius-key);
+  border: 1px solid rgba(114, 98, 66, 0.28);
+  background: linear-gradient(180deg, var(--key-top), var(--key-bot));
+  color: var(--ink);
+  box-shadow: 0 4px 0 var(--key-lip), 0 6px 12px rgba(28, 38, 33, 0.16);
+  transition: transform var(--dur-press) var(--ease-press), background-color var(--dur-press) var(--ease-press);
+}
+
+.key:hover:not([aria-pressed="true"]) {
+  transform: translateY(-1px);
+  background: linear-gradient(180deg, #ffffff, #f4ecda);
+}
+
+.key:active {
+  transform: translateY(3px);
+  box-shadow: 0 1px 0 var(--key-lip), 0 2px 4px rgba(28, 38, 33, 0.16);
+}
+
+.key[aria-pressed="true"] {
+  background: linear-gradient(180deg, var(--key-active-top), var(--key-active-bot));
+  color: var(--paper);
+  border-color: var(--key-active-lip);
+  transform: translateY(2px);
+  box-shadow: 0 2px 0 var(--key-active-lip), 0 4px 10px rgba(20, 28, 24, 0.28);
+}
+
+/* ==========================================================================
+   Касса: латунная щель, малярный скотч и два чека
+   ========================================================================== */
+.stage {
+  position: relative;
+  margin-top: 12px;
+}
+
+.bigword {
+  display: none;
+  position: absolute;
+  left: 50%;
+  bottom: -158px;
+  transform: translateX(-50%);
+  font: 800 clamp(120px, 14vw, 210px) / 0.82 var(--font-ui);
+  letter-spacing: -0.06em;
+  color: rgba(255, 255, 255, 0.42);
+  white-space: nowrap;
+  pointer-events: none;
+  user-select: none;
+  z-index: 0;
+}
+
+.testtag {
+  position: absolute;
+  left: 10px;
+  top: -12px;
+  z-index: 5;
+  transform: rotate(-2.8deg);
+  background: var(--tape);
+  color: var(--tape-ink);
+  font: 800 10px var(--font-mono);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  padding: 4px 10px;
+  box-shadow: 0 2px 5px rgba(25, 20, 10, 0.2);
+  pointer-events: none;
+}
+
+.slot {
+  position: relative;
+  z-index: 3;
+  height: 16px;
+  border-radius: 9px;
+  margin: 0 -4px;
+  background: linear-gradient(180deg, var(--brass-1), var(--brass-2) 55%, var(--brass-3));
+  box-shadow: 0 3px 8px rgba(40, 30, 10, 0.34), inset 0 1px 0 rgba(255, 255, 255, 0.58);
+}
+
+.slot-mouth {
+  display: block;
+  position: absolute;
+  left: 10px;
+  right: 10px;
+  top: 7px;
+  height: 3px;
+  border-radius: 2px;
+  background: var(--slot-mouth);
+  box-shadow: inset 0 1px 2px #000;
+}
+
+.receipts {
+  position: relative;
+  z-index: 2;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 8px;
+  margin-top: -8px;
+  padding: 0 2px;
+}
+
+.clip {
+  overflow: hidden;
+  padding: 0 4px 20px;
+}
+
+.receipt {
+  --city: var(--kok);
+  position: relative;
+  background: linear-gradient(96deg, #f6efe0 0%, var(--paper) 12%, #fcf8ef 86%, #f1e8d5 100%);
+  font: 500 clamp(10px, 2.75vw, 13.5px) / 1.48 var(--font-mono);
+  color: var(--ink);
+  padding: 14px clamp(8px, 2.4vw, 20px) 14px;
+  border-radius: 2px 2px 0 0;
+  box-shadow: 0 14px 22px -9px rgba(22, 36, 29, 0.34), 0 1px 0 rgba(255, 255, 255, 0.7) inset;
+  transform: translateY(-104%);
+  will-change: transform;
+}
+
+.receipt--ast {
+  --city: var(--ast);
+}
+
+/* Зубчатый отрыв термоленты */
+.receipt::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -8px;
+  height: 8px;
+  background:
+    linear-gradient(135deg, var(--paper) 50%, transparent 0) 0 0 / 12px 8px repeat-x,
+    linear-gradient(225deg, var(--paper) 50%, transparent 0) 0 0 / 12px 8px repeat-x;
+}
+
+/* Подача бумаги из щели (Главный вау-эффект: фаза 1 + построчная печать фаза 2) */
+.printed .receipt {
+  transform: translateY(0);
+  transition: transform var(--dur-feed) var(--ease-print);
+}
+
+.printed .clip:nth-child(2) .receipt {
+  transition-delay: var(--delay-astana);
+}
+
+.r-line {
+  opacity: 0;
+  transform: translateY(-6px);
+}
+
+.printed .r-line {
+  opacity: 1;
+  transform: translateY(0);
+  transition:
+    opacity var(--dur-line) var(--ease-print) calc(120ms + var(--i, 0) * var(--stagger-line)),
+    transform var(--dur-line) var(--ease-print) calc(120ms + var(--i, 0) * var(--stagger-line));
+}
+
+.printed .clip:nth-child(2) .r-line {
+  transition-delay: calc(120ms + var(--delay-astana) + var(--i, 0) * var(--stagger-line));
+}
+
+/* Панорамы городов из site/assets/*.svg */
+.r-art {
+  margin: 0 auto 4px;
+  color: var(--city);
+  display: flex;
+  justify-content: center;
+}
+
+.city {
+  display: block;
+  width: 100%;
+  max-width: 158px;
+  height: auto;
+  aspect-ratio: 140 / 48;
+  color: var(--city);
+}
+
+/* Подкраска внешнего <img> при открытии двойным щелчком до офлайн-сборки; встроенный <svg> берёт color напрямую */
+.receipt--kok img.city {
+  filter: invert(24%) sepia(56%) saturate(915%) hue-rotate(131deg) brightness(92%) contrast(95%);
+}
+
+.receipt--ast img.city {
+  filter: invert(19%) sepia(86%) saturate(2650%) hue-rotate(222deg) brightness(86%) contrast(98%);
+}
+
+svg.city {
+  filter: none;
+}
+
+.r-city {
+  text-align: center;
+  font-weight: 800;
+  font-size: 1.24em;
+  letter-spacing: 0.06em;
+  color: var(--city);
+  white-space: nowrap;
+}
+
+.r-meta {
+  text-align: center;
+  color: var(--ink-soft);
+  font-size: 0.8em;
+  margin-top: 1px;
+}
+
+.r-meta-sep {
+  display: none;
+}
+
+.r-meta-date {
+  display: block;
+}
+
+.r-hr {
+  border: 0;
+  border-top: 1.5px dashed var(--paper-line);
+  margin: 7px 0;
+}
+
+.r-hr--double {
+  border-top: 4px double var(--ink);
+  margin: 8px 0 6px;
+}
+
+.r-prof {
+  font-weight: 800;
+  text-transform: uppercase;
+  font-size: 0.96em;
+  margin-bottom: 3px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.row {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 5px;
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+
+.row-label {
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.row-dots {
+  flex: 1 1 8px;
+  border-bottom: 1px dotted rgba(78, 89, 84, 0.45);
+  transform: translateY(-3px);
+  min-width: 6px;
+}
+
+.row-val {
+  font-weight: 800;
+  flex: 0 0 auto;
+}
+
+.row-val--neg {
+  color: var(--neg);
+}
+
+.total {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  margin-top: 2px;
+}
+
+.total small {
+  font-size: 0.76em;
+  font-weight: 800;
+  letter-spacing: 0.07em;
+  color: var(--ink-soft);
+}
+
+.total b {
+  font-weight: 800;
+  font-size: clamp(19px, 5.4vw, 34px);
+  line-height: 1.06;
+  letter-spacing: -0.04em;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+/* Подвал чека: цветной штамп вакансий слева и штрих-код справа */
+.r-lower {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  margin-top: 8px;
+}
+
+.vac-stamp {
+  align-self: flex-start;
+  display: inline-block;
+  font: 800 0.82em / 1.15 var(--font-mono);
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--city);
+  padding: 4px 8px;
+  border: 2px solid currentColor;
+  border-radius: 4px;
+  box-shadow: inset 0 0 0 2px var(--paper), inset 0 0 0 3px currentColor;
+  transform: rotate(-3.5deg) scale(1.32);
+  opacity: 0;
+  white-space: nowrap;
+}
+
+.receipt--ast .vac-stamp {
+  transform: rotate(3deg) scale(1.32);
+}
+
+.printed .vac-stamp {
+  animation: vac-stamp-kok var(--dur-vac-stamp) var(--ease-stamp) 560ms forwards;
+}
+
+.printed .receipt--ast .vac-stamp {
+  animation: vac-stamp-ast var(--dur-vac-stamp) var(--ease-stamp) calc(560ms + var(--delay-astana)) forwards;
+}
+
+@keyframes vac-stamp-kok {
+  0% { opacity: 0; transform: rotate(-3.5deg) scale(1.32); }
+  65% { opacity: 0.94; transform: rotate(-3.5deg) scale(0.95); }
+  100% { opacity: 0.92; transform: rotate(-3.5deg) scale(1); }
+}
+
+@keyframes vac-stamp-ast {
+  0% { opacity: 0; transform: rotate(3deg) scale(1.32); }
+  65% { opacity: 0.94; transform: rotate(3deg) scale(0.95); }
+  100% { opacity: 0.92; transform: rotate(3deg) scale(1); }
+}
+
+.barcode {
+  height: 18px;
+  width: 100%;
+  opacity: 0.8;
+  background: repeating-linear-gradient(
+    90deg,
+    var(--ink) 0 2px,
+    transparent 2px 4px,
+    var(--ink) 4px 5px,
+    transparent 5px 8px,
+    var(--ink) 8px 11px,
+    transparent 11px 12px,
+    var(--ink) 12px 13px,
+    transparent 13px 16px
+  );
+}
+
+.r-foot {
+  margin-top: 6px;
+  color: var(--ink-soft);
+  font-size: 0.72em;
+  line-height: 1.28;
+  max-width: 66%;
+}
+
+.r-empty {
+  padding: 18px 8px;
+  text-align: center;
+  color: var(--ink-soft);
+}
+
+/* Круглый красный штамп «БОЛЬШЕ НА N ₸» в правом нижнем углу чека-лидера */
+.stampmark {
+  position: absolute;
+  bottom: 10px;
+  right: 2px;
+  z-index: 4;
+  width: 70px;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  text-align: center;
+  padding: 6px;
+  color: var(--stamp);
+  background: radial-gradient(circle, rgba(251, 247, 236, 0.96) 62%, rgba(251, 247, 236, 0.74) 72%);
+  border: 2.8px solid currentColor;
+  box-shadow: inset 0 0 0 3px var(--paper), inset 0 0 0 4.8px currentColor;
+  font: 800 8.8px / 1.12 var(--font-mono);
+  letter-spacing: 0.01em;
+  text-transform: uppercase;
+  transform: rotate(-13deg) scale(1.65);
+  opacity: 0;
+  pointer-events: none;
+}
+
+.receipts[data-winner="kokshetau"] .stampmark {
+  left: calc(50% - 75px);
+  right: auto;
+}
+
+.receipts[data-winner="astana"] .stampmark {
+  left: auto;
+  right: 1px;
+}
+
+.stampmark.on {
+  animation: stamp-punch var(--dur-stamp) var(--ease-stamp) forwards;
+}
+
+@keyframes stamp-punch {
+  0% { opacity: 0; transform: rotate(-13deg) scale(1.65); }
+  58% { opacity: 0.96; transform: rotate(-13deg) scale(0.91); }
+  100% { opacity: 0.94; transform: rotate(-13deg) scale(1); }
+}
+
+/* ==========================================================================
+   Вывод словами и ссылки действий
+   ========================================================================== */
+.side {
+  position: relative;
+  z-index: 2;
+  margin-top: 4px;
+}
+
+.verdict {
+  margin: 0 4px;
+  font-size: clamp(13.5px, 3.6vw, 17px);
+  line-height: 1.42;
+  max-width: 600px;
+}
+
+.verdict b {
+  font-weight: 700;
+}
+
+.links {
+  display: flex;
+  gap: 18px;
+  margin: 8px 4px 0;
+  flex-wrap: wrap;
+}
+
+.linkbtn {
+  min-height: 44px;
+  display: inline-flex;
+  align-items: center;
+  font-weight: 700;
+  font-size: 14px;
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 4px;
+  color: var(--ink);
+  transition: opacity var(--dur-press) var(--ease-press), transform var(--dur-press) var(--ease-press);
+}
+
+.linkbtn:hover {
+  opacity: 0.72;
+}
+
+.linkbtn:active {
+  transform: translateY(1px);
+}
+
+.linkbtn--active::after {
+  content: " •";
+  color: var(--stamp);
+  text-decoration: none;
+}
+
+/* ==========================================================================
+   Главная кнопка разговора (видна без прокрутки на 390x844)
+   ========================================================================== */
+.cta-bar {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 20;
+  padding: 10px var(--space-4) calc(12px + env(safe-area-inset-bottom));
+  background: linear-gradient(rgba(143, 179, 164, 0), rgba(143, 179, 164, 0.96) 42%);
+}
+
+.cta {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  width: 100%;
+  max-width: 560px;
+  margin: 0 auto;
+  min-height: 54px;
+  padding: 11px 18px;
+  border-radius: var(--radius-cta);
+  background: var(--cta);
+  color: #ffffff;
+  font-weight: 700;
+  font-size: clamp(14px, 3.7vw, 16.5px);
+  line-height: 1.22;
+  text-align: center;
+  box-shadow: 0 5px 0 var(--cta-lip), 0 10px 20px rgba(18, 40, 120, 0.32);
+  transition: transform var(--dur-press) var(--ease-press), background-color var(--dur-press) var(--ease-press);
+}
+
+.cta:hover {
+  transform: translateY(-1px);
+  background: #2449cc;
+}
+
+.cta:active {
+  transform: translateY(3px);
+  box-shadow: 0 2px 0 var(--cta-lip), 0 4px 10px rgba(18, 40, 120, 0.3);
+}
+
+.cta svg {
+  flex: 0 0 auto;
+}
+
+/* ==========================================================================
+   Нижние бумажные листы («Свои цифры», «Откуда цифры?», «Талон»)
+   ========================================================================== */
+.sheet-bg {
+  position: fixed;
+  inset: 0;
+  z-index: 40;
+  background: rgba(18, 28, 24, 0.45);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity var(--dur-sheet) var(--ease-press);
+}
+
+.sheet-bg.show {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.sheet {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 41;
+  max-width: 560px;
+  margin: 0 auto;
+  max-height: 88dvh;
+  overflow-y: auto;
+  background: var(--paper);
+  border-radius: var(--radius-sheet) var(--radius-sheet) 0 0;
+  padding: 16px 18px calc(22px + env(safe-area-inset-bottom));
+  transform: translateY(104%);
+  transition: transform var(--dur-sheet) var(--ease-print);
+  box-shadow: 0 -10px 30px rgba(0, 0, 0, 0.22);
+}
+
+.sheet.show {
+  transform: translateY(0);
+}
+
+.grab {
+  width: 42px;
+  height: 5px;
+  border-radius: 3px;
+  background: #d5ccb7;
+  margin: -4px auto 10px;
+}
+
+.sheet-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.sheet h2 {
+  font-weight: 700;
+  font-size: 20px;
+  letter-spacing: -0.02em;
+}
+
+.close-btn {
+  min-width: 44px;
+  min-height: 44px;
+  display: grid;
+  place-items: center;
+  border-radius: var(--radius-key);
+  color: var(--ink);
+  transition: background-color var(--dur-press) var(--ease-press);
+}
+
+.close-btn:hover {
+  background: rgba(34, 44, 40, 0.08);
+}
+
+.sheet .note {
+  margin-top: 6px;
+  color: var(--ink-soft);
+  font-size: 13.5px;
+  line-height: 1.42;
+}
+
+.note--mock {
+  text-align: center;
+  margin-top: 10px;
+}
+
+.fields {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px 12px;
+  margin-top: 14px;
+}
+
+.col-h {
+  font: 800 12px var(--font-mono);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.col-h--kok {
+  color: var(--kok);
+}
+
+.col-h--ast {
+  color: var(--ast);
+}
+
+label.f {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--ink-soft);
+}
+
+label.f input,
+label.f select {
+  font: 500 16px var(--font-mono);
+  color: var(--ink);
+  background: #ffffff;
+  border: 1.5px solid #c9bfaa;
+  border-radius: var(--radius-key);
+  padding: 10px;
+  min-height: 44px;
+  width: 100%;
+  min-width: 0;
+}
+
+label.f input:focus-visible,
+label.f select:focus-visible {
+  border-color: var(--ast);
+}
+
+.form-error {
+  margin-top: 10px;
+  min-height: 20px;
+  font-size: 13px;
+  font-weight: 800;
+  color: var(--stamp);
+}
+
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 12px;
+}
+
+.chip {
+  min-height: 44px;
+  font-weight: 800;
+  font-size: 13px;
+  padding: 9px 13px;
+  border-radius: var(--radius-pill);
+  background: #ffffff;
+  border: 1.5px solid #c9bfaa;
+  color: var(--ink);
+  transition: background-color var(--dur-press) var(--ease-press), color var(--dur-press) var(--ease-press);
+}
+
+.chip:hover:not([aria-pressed="true"]) {
+  background: #f3ecdc;
+}
+
+.chip[aria-pressed="true"] {
+  background: var(--ink);
+  color: var(--paper);
+  border-color: var(--ink);
+}
+
+.sheet-actions {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 10px;
+  margin-top: 10px;
+}
+
+.btn-secondary {
+  min-height: 50px;
+  padding: 0 16px;
+  border-radius: 12px;
+  border: 1.5px solid #b6a786;
+  background: #ffffff;
+  color: var(--ink);
+  font-weight: 800;
+  font-size: 15px;
+  transition: background-color var(--dur-press) var(--ease-press), transform var(--dur-press) var(--ease-press);
+}
+
+.btn-secondary:hover {
+  background: #f3ecdc;
+}
+
+.btn-secondary:active {
+  transform: translateY(1px);
+}
+
+.sheet .go {
+  margin-top: 14px;
+  width: 100%;
+  min-height: 50px;
+  padding: 0 18px;
+  border-radius: 12px;
+  background: var(--ink);
+  color: var(--paper);
+  font-weight: 800;
+  font-size: 16px;
+  transition: transform var(--dur-press) var(--ease-press), background-color var(--dur-press) var(--ease-press);
+}
+
+.sheet-actions .go {
+  margin-top: 0;
+}
+
+.sheet .go:hover:not(:disabled) {
+  background: #303d38;
+}
+
+.sheet .go:active:not(:disabled) {
+  transform: translateY(2px);
+}
+
+.how-card {
+  margin-top: 12px;
+  padding: 14px;
+  border: 1.5px dashed #c7bda7;
+  border-radius: 12px;
+  background: #fffdf7;
+}
+
+.how-tag {
+  display: inline-block;
+  background: var(--tape);
+  color: var(--tape-ink);
+  font: 800 11px var(--font-mono);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  padding: 4px 9px;
+  border-radius: 3px;
+}
+
+.how-text {
+  margin-top: 10px;
+  font-size: 15px;
+  line-height: 1.48;
+  color: var(--ink);
+}
+
+.ticket {
+  position: relative;
+  border: 2px dashed #c7bda7;
+  border-radius: 12px;
+  padding: 14px;
+  margin-top: 12px;
+  background: #fffdf7;
+}
+
+.ticket .tn {
+  font: 800 12.5px var(--font-mono);
+  letter-spacing: 0.06em;
+  color: var(--ink-soft);
+}
+
+.ticket .tp {
+  font: 800 17px var(--font-mono);
+  margin-top: 2px;
+  color: var(--kok);
+}
+
+.stampmark--ticket {
+  top: 10px;
+  bottom: auto;
+  right: 12px;
+  left: auto;
+  width: 92px;
+  font-size: 11.5px;
+  color: var(--ast);
+}
+
+/* ==========================================================================
+   Промежуточный планшетный брейкпоинт (640px - 1023px)
+   ========================================================================== */
+@media (min-width: 640px) {
+  .app {
+    padding: 18px 28px 40px;
+  }
+
+  .desk {
+    max-width: 740px;
+    margin: 0 auto;
+  }
+
+  .keys-wrap {
+    margin: 0;
+  }
+
+  .keys {
+    flex-wrap: wrap;
+    overflow: visible;
+    padding: 4px 0 12px;
+  }
+
+  .receipts {
+    gap: 20px;
+    padding: 0 8px;
+  }
+
+  .r-meta-sep {
+    display: inline;
+  }
+
+  .r-meta-date {
+    display: inline;
+  }
+
+  .r-lower {
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+  }
+
+  .barcode {
+    flex: 1 1 auto;
+    height: 22px;
+  }
+
+  .vac-stamp {
+    align-self: center;
+    flex: 0 0 auto;
+  }
+
+  .r-foot {
+    max-width: 72%;
+  }
+
+  .stampmark:not(.stampmark--ticket) {
+    bottom: 12px;
+    width: 94px;
+    padding: 8px;
+    border-width: 3px;
+    box-shadow: inset 0 0 0 3.5px var(--paper), inset 0 0 0 5.5px currentColor;
+    font-size: 11px;
+  }
+
+  .receipts[data-winner="kokshetau"] .stampmark {
+    left: calc(50% - 108px);
+    right: auto;
+  }
+
+  .receipts[data-winner="astana"] .stampmark {
+    left: auto;
+    right: 6px;
+  }
+
+  .cta-bar {
+    position: static;
+    background: none;
+    padding: 16px 0 0;
+  }
+
+  .cta {
+    margin: 0;
+    max-width: none;
+  }
+}
+
+/* ==========================================================================
+   Компьютер (>= 1024px: предмет в правых 2/3, 1280x720 и 1600x900)
+   ========================================================================== */
+@media (min-width: 1024px) {
+  .app {
+    padding: 20px 36px 28px;
+  }
+
+  .desk {
+    max-width: none;
+    display: grid;
+    grid-template-columns: minmax(380px, 1.08fr) 1.5fr;
+    column-gap: 38px;
+    align-content: start;
+    grid-template-areas:
+      "head stage"
+      "keys stage"
+      "side stage"
+      "cta stage";
+  }
+
+  .head {
+    grid-area: head;
+    margin: 22px 0 12px;
+  }
+
+  .keys-wrap {
+    grid-area: keys;
+  }
+
+  .key {
+    font-size: 11.8px;
+    padding: 9px 11px 10px;
+  }
+
+  .side {
+    grid-area: side;
+    margin-top: 8px;
+  }
+
+  .stage {
+    grid-area: stage;
+    margin-top: 26px;
+    align-self: start;
+  }
+
+  .cta-bar {
+    grid-area: cta;
+    padding: 16px 0 0;
+  }
+
+  .cta {
+    justify-content: flex-start;
+    text-align: left;
+    max-width: 440px;
+  }
+
+  .receipts {
+    gap: 24px;
+    padding: 0 12px;
+  }
+
+  .receipt {
+    padding: 16px 20px 15px;
+  }
+
+  .verdict,
+  .links {
+    margin-left: 0;
+    margin-right: 0;
+  }
+
+  .bigword {
+    display: block;
+  }
+}
+
+@media (min-width: 1440px) {
+  .app {
+    max-width: 1280px;
+    padding: 26px 40px 36px;
+  }
+
+  .desk {
+    grid-template-columns: minmax(410px, 1.06fr) 1.52fr;
+    column-gap: 52px;
+  }
+
+  .key {
+    font-size: 12.5px;
+    padding: 10px 13px 11px;
+  }
+
+  .stampmark:not(.stampmark--ticket) {
+    width: 102px;
+    font-size: 12px;
+  }
+
+  .receipts[data-winner="kokshetau"] .stampmark {
+    left: calc(50% - 118px);
+  }
+
+  .head {
+    margin: 34px 0 16px;
+  }
+
+  .stage {
+    margin-top: 38px;
+  }
+
+  .bigword {
+    bottom: -178px;
+  }
+}
+
+/* ==========================================================================
+   Уважение prefers-reduced-motion (R-39)
+   ========================================================================== */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0.01ms !important;
+    transition-delay: 0ms !important;
+    animation-duration: 0.01ms !important;
+    animation-delay: 0ms !important;
+  }
+
+  .receipt,
+  .r-line {
+    transform: none !important;
+    opacity: 1 !important;
+  }
+
+  .vac-stamp {
+    opacity: 0.92 !important;
+    transform: rotate(-4deg) !important;
+  }
+
+  .receipt--ast .vac-stamp {
+    transform: rotate(3.5deg) !important;
+  }
+
+  .stampmark.on {
+    opacity: 0.94 !important;
+    transform: rotate(-13deg) !important;
+  }
+}

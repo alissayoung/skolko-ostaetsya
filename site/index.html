@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#9dbcae">
+  <title>Сколько остаётся. Кокшетау</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="app" id="app">
+    <header class="top">
+      <div class="logo">
+        <span class="logo-mark" aria-hidden="true"></span>
+        <span class="logo-text" data-t="brand">Сколько остаётся</span>
+      </div>
+      <div class="lang" role="group" aria-label="Язык / Тіл">
+        <button type="button" data-lang="kk" aria-pressed="false" lang="kk">ҚАЗ</button>
+        <button type="button" data-lang="ru" aria-pressed="true" lang="ru">РУС</button>
+      </div>
+    </header>
+
+    <main class="desk">
+      <section class="head" aria-labelledby="page-title">
+        <h1 id="page-title" data-t="title">Сколько остаётся в&nbsp;месяц?</h1>
+        <p class="lead" data-t="lead">Выбери профессию. Касса вычтет жильё и&nbsp;проезд из&nbsp;зарплаты в&nbsp;Кокшетау и&nbsp;в&nbsp;Астане.</p>
+      </section>
+
+      <nav class="keys-wrap" aria-label="Выбор профессии" data-t-aria="chooseProfession">
+        <div class="keys" id="keys"></div>
+      </nav>
+
+      <section class="stage" id="stage" aria-live="polite" aria-atomic="false">
+        <div class="bigword" aria-hidden="true">300 км</div>
+        <div class="testtag" data-t="test">тестовые данные</div>
+        <div class="slot" aria-hidden="true">
+          <span class="slot-mouth"></span>
+        </div>
+
+        <div class="receipts" id="receipts">
+          <div class="clip">
+            <article class="receipt receipt--kok" id="r-kok" aria-label="Чек Кокшетау">
+              <div class="r-art r-line" style="--i:0">
+                <img class="city" src="assets/kokshetau.svg" width="140" height="48" alt="" fetchpriority="high">
+              </div>
+              <div class="r-body" id="r-kok-body"></div>
+            </article>
+          </div>
+
+          <div class="clip">
+            <article class="receipt receipt--ast" id="r-ast" aria-label="Чек Астана">
+              <div class="r-art r-line" style="--i:0">
+                <img class="city" src="assets/astana.svg" width="140" height="48" alt="" fetchpriority="high">
+              </div>
+              <div class="r-body" id="r-ast-body"></div>
+            </article>
+          </div>
+
+          <div class="stampmark" id="stamp" aria-hidden="true"></div>
+        </div>
+      </section>
+
+      <section class="side" aria-label="Итог сравнения">
+        <p class="verdict" id="verdict"></p>
+        <div class="links">
+          <button type="button" class="linkbtn" id="own" data-t="own">Свои цифры</button>
+          <button type="button" class="linkbtn" id="how" data-t="how">Откуда цифры?</button>
+        </div>
+      </section>
+
+      <div class="cta-bar">
+        <button type="button" class="cta" id="cta">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"/>
+          </svg>
+          <span id="cta-text">Поговорить 15 минут с медсестрой из Кокшетау</span>
+        </button>
+      </div>
+    </main>
+  </div>
+
+  <div class="sheet-bg" id="sheet-bg" hidden></div>
+
+  <!-- Лист «Свои цифры» -->
+  <section class="sheet" id="sheet-own" role="dialog" aria-modal="true" aria-labelledby="own-h" hidden>
+    <div class="sheet-head">
+      <div class="grab" aria-hidden="true"></div>
+      <div class="sheet-bar">
+        <h2 id="own-h" data-t="ownH">Свои цифры</h2>
+        <button type="button" class="close-btn" data-close aria-label="Закрыть" data-t-aria="close">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+        </button>
+      </div>
+    </div>
+    <p class="note" data-t="ownNote">Например, если будешь жить с&nbsp;родителями, аренда: 0.</p>
+    <div class="chips">
+      <button type="button" class="chip" id="parents" aria-pressed="false" data-t="parents">Живу с родителями в Кокшетау</button>
+    </div>
+    <form id="own-form" novalidate>
+      <div class="fields">
+        <div class="col-h col-h--kok" data-t="kok">Кокшетау</div>
+        <div class="col-h col-h--ast" data-t="ast">Астана</div>
+
+        <label class="f" for="in-sal-kok">
+          <span data-t="salaryGross">Зарплата до налогов</span>
+          <input inputmode="numeric" id="in-sal-kok" autocomplete="off">
+        </label>
+        <label class="f" for="in-sal-ast">
+          <span data-t="salaryGross">Зарплата до налогов</span>
+          <input inputmode="numeric" id="in-sal-ast" autocomplete="off">
+        </label>
+
+        <label class="f" for="in-rent-kok">
+          <span data-t="rent">Аренда 1-комн.</span>
+          <input inputmode="numeric" id="in-rent-kok" autocomplete="off">
+        </label>
+        <label class="f" for="in-rent-ast">
+          <span data-t="rent">Аренда 1-комн.</span>
+          <input inputmode="numeric" id="in-rent-ast" autocomplete="off">
+        </label>
+
+        <label class="f" for="in-tr-kok">
+          <span data-t="trans">Проезд</span>
+          <input inputmode="numeric" id="in-tr-kok" autocomplete="off">
+        </label>
+        <label class="f" for="in-tr-ast">
+          <span data-t="trans">Проезд</span>
+          <input inputmode="numeric" id="in-tr-ast" autocomplete="off">
+        </label>
+      </div>
+      <p class="form-error" id="own-error" role="alert" aria-live="assertive"></p>
+      <div class="sheet-actions">
+        <button type="button" class="btn-secondary" id="own-reset" data-t="reset">Сбросить</button>
+        <button type="submit" class="go" id="own-go" data-t="reprint">Пробить заново</button>
+      </div>
+    </form>
+  </section>
+
+  <!-- Лист «Откуда цифры?» -->
+  <section class="sheet" id="sheet-how" role="dialog" aria-modal="true" aria-labelledby="how-h" hidden>
+    <div class="sheet-head">
+      <div class="grab" aria-hidden="true"></div>
+      <div class="sheet-bar">
+        <h2 id="how-h" data-t="howH">Откуда цифры?</h2>
+        <button type="button" class="close-btn" data-close aria-label="Закрыть" data-t-aria="close">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+        </button>
+      </div>
+    </div>
+    <div class="how-card">
+      <p class="how-tag" data-t="test">тестовые данные</p>
+      <p class="how-text" data-t="howText">Сейчас на чеках тестовые цифры. В рабочей версии: зарплаты и вакансии из среза hh.kz, аренда из среза krisha.kz, у каждой цифры указана дата.</p>
+      <p class="note" data-t="howFormula">Формула: 80% от зарплаты (примерно на руки) минус аренда 1-комнатной квартиры и проезд за месяц.</p>
+    </div>
+    <button type="button" class="go" data-close data-t="close">Закрыть</button>
+  </section>
+
+  <!-- Лист «Талон на разговор» -->
+  <section class="sheet" id="sheet-talk" role="dialog" aria-modal="true" aria-labelledby="talk-h" hidden>
+    <div class="sheet-head">
+      <div class="grab" aria-hidden="true"></div>
+      <div class="sheet-bar">
+        <h2 id="talk-h" data-t="talkH">Талон на разговор</h2>
+        <button type="button" class="close-btn" data-close aria-label="Закрыть" data-t-aria="close">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+        </button>
+      </div>
+    </div>
+    <p class="note" data-t="talkNote">Имя и телефон не нужны. Разговор проходит в школе или онлайн в группе, его организует профориентатор.</p>
+    <div class="ticket" id="ticket">
+      <div class="tn" id="t-num"></div>
+      <div class="tp" id="t-prof"></div>
+      <div class="fields fields--ticket">
+        <label class="f" for="t-grade">
+          <span data-t="grade">Класс</span>
+          <select id="t-grade">
+            <option value="9">9</option>
+            <option value="10" selected>10</option>
+            <option value="11">11</option>
+          </select>
+        </label>
+        <label class="f" for="t-school">
+          <span data-t="school">Школа №</span>
+          <input inputmode="numeric" id="t-school" placeholder="12" autocomplete="off">
+        </label>
+      </div>
+      <div class="chips" id="t-when" role="group" aria-label="Удобное время"></div>
+      <div class="stampmark stampmark--ticket" id="t-stamp" aria-live="polite"></div>
+    </div>
+    <button type="button" class="go" id="talk-go" data-t="take">Взять талон</button>
+    <p class="note note--mock" data-t="mock">В макете заявка никуда не отправляется.</p>
+  </section>
+
+  <script src="app.js"></script>
+</body>
+</html>
