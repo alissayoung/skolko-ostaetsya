@@ -1,1 +1,371 @@
-/* block:talon — владелец Antigravity. Только переменные из :root в style.css. */
+/* ==========================================================================
+   block:talon — лист «Талон на разговор»
+   Талон электронной очереди на термобумаге с перфорацией, крупным номером,
+   правилами безопасности мелким шрифтом и отрывом корешка по перфорации.
+   Только переменные из :root в site/style.css, анимации только transform/opacity.
+   ========================================================================== */
+
+.talon-sheet {
+  --talon-tray: var(--paper-edge);
+  --talon-paper: var(--paper);
+  --talon-line: var(--paper-line);
+  --talon-ink: var(--ink);
+  --talon-muted: var(--ink-soft);
+  --talon-accent: var(--kok);
+  --talon-stamp: var(--stamp);
+  --talon-dur-tear: var(--dur-stamp);
+  --talon-ease-tear: var(--ease-print);
+
+  background: var(--talon-tray);
+  padding-top: var(--space-3);
+  padding-bottom: calc(var(--space-4) + env(safe-area-inset-bottom));
+}
+
+.talon-sheet .grab {
+  background: var(--talon-line);
+}
+
+/* Основной корпус термобумажного талона (переопределяет .ticket из style.css) */
+#sheet-talk .talon-ticket {
+  position: relative;
+  margin-top: var(--space-2);
+  padding: 0 2px;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+}
+
+/* Верхняя постоянная часть талона: остаётся у ученика со штампом «ВЗЯТ» */
+.talon-top {
+  position: relative;
+  z-index: 2;
+  padding: 14px var(--space-4) var(--space-3);
+  background: linear-gradient(96deg, var(--paper-edge) 0%, var(--talon-paper) 9%, var(--talon-paper) 91%, var(--paper-edge) 100%);
+  box-shadow: 0 10px 20px -12px rgba(22, 36, 29, 0.34);
+}
+
+/* Зубчатый верхний край термоленты */
+.talon-top::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: -7px;
+  height: 7px;
+  background:
+    linear-gradient(45deg, var(--talon-paper) 50%, transparent 0) 0 0 / 12px 7px repeat-x,
+    linear-gradient(315deg, var(--talon-paper) 50%, transparent 0) 0 0 / 12px 7px repeat-x;
+  pointer-events: none;
+}
+
+.talon-meta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-2);
+  padding-bottom: var(--space-2);
+  border-bottom: 1.5px dotted var(--talon-line);
+  font: 800 10px var(--font-mono);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--talon-muted);
+}
+
+.talon-date {
+  flex: 0 0 auto;
+  font-variant-numeric: tabular-nums;
+}
+
+/* Крупный номер электронной очереди и место под круглый штамп «ВЗЯТ» */
+.talon-number-row {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-2);
+  min-height: 50px;
+  margin-top: var(--space-2);
+}
+
+#sheet-talk .talon-num {
+  font: 800 clamp(25px, 7.2vw, 35px) / 1.02 var(--font-mono);
+  letter-spacing: -0.03em;
+  color: var(--talon-ink);
+  font-variant-numeric: tabular-nums;
+}
+
+#sheet-talk .talon-stamp {
+  position: absolute;
+  top: -4px;
+  right: 4px;
+  bottom: auto;
+  left: auto;
+  width: 82px;
+  padding: 6px;
+  font: 800 10.5px / 1.12 var(--font-mono);
+  color: var(--talon-accent);
+  background: var(--talon-paper);
+  z-index: 4;
+}
+
+#sheet-talk .talon-stamp:not(.on) {
+  transform: rotate(-11deg) scale(1);
+}
+
+#sheet-talk .talon-prof {
+  margin-top: var(--space-1);
+  font: 800 15px / 1.28 var(--font-mono);
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+  color: var(--talon-accent);
+}
+
+.talon-rule {
+  border: 0;
+  border-top: 2px solid var(--talon-ink);
+  margin: var(--space-2) 0;
+}
+
+/* Правила безопасности мелким шрифтом прямо на термобумаге */
+.talon-safety {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.talon-safety-main {
+  font-size: 12px;
+  line-height: 1.38;
+  color: var(--talon-ink);
+}
+
+.talon-safety-fine {
+  font: 500 10.5px / 1.36 var(--font-mono);
+  color: var(--talon-muted);
+}
+
+/* Линия перфорации с боковыми вырезами и надписью */
+.talon-perf {
+  position: relative;
+  z-index: 3;
+  height: 18px;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  padding: 0 var(--space-4);
+  background: var(--talon-paper);
+}
+
+.talon-perf-line {
+  flex: 1 1 auto;
+  border-top: 2px dashed var(--talon-line);
+}
+
+.talon-perf-tag {
+  flex: 0 0 auto;
+  font: 800 9.5px var(--font-mono);
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+  color: var(--talon-muted);
+}
+
+.talon-notch {
+  position: absolute;
+  top: 50%;
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background: var(--talon-tray);
+  transform: translateY(-50%);
+}
+
+.talon-notch--l {
+  left: -8px;
+}
+
+.talon-notch--r {
+  right: -8px;
+}
+
+/* Сообщение после отрыва корешка (проявляется на месте разрыва) */
+.talon-torn-msg {
+  padding: var(--space-2) var(--space-4);
+  margin-top: var(--space-2);
+  border-radius: var(--radius-sm);
+  background: var(--talon-paper);
+  border: 1.5px solid var(--talon-accent);
+  font: 700 12.5px / 1.4 var(--font-ui);
+  color: var(--talon-accent);
+  opacity: 0;
+  transform: translateY(-4px);
+  transition:
+    opacity var(--dur-line) var(--talon-ease-tear),
+    transform var(--dur-line) var(--talon-ease-tear);
+}
+
+.talon-ticket.talon--torn .talon-torn-msg {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Нижний отрывной корешок с полями для школы и времени */
+.talon-stub {
+  position: relative;
+  z-index: 2;
+  padding: 10px var(--space-4) var(--space-3);
+  background: linear-gradient(96deg, var(--paper-edge) 0%, var(--talon-paper) 9%, var(--talon-paper) 91%, var(--paper-edge) 100%);
+  box-shadow: 0 12px 22px -12px rgba(22, 36, 29, 0.34);
+  transform-origin: 12% 0%;
+  transition:
+    transform var(--talon-dur-tear) var(--talon-ease-tear),
+    opacity var(--talon-dur-tear) var(--talon-ease-tear);
+}
+
+/* Зубчатый нижний край отрывного корешка */
+.talon-stub::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -7px;
+  height: 7px;
+  background:
+    linear-gradient(135deg, var(--talon-paper) 50%, transparent 0) 0 0 / 12px 7px repeat-x,
+    linear-gradient(225deg, var(--talon-paper) 50%, transparent 0) 0 0 / 12px 7px repeat-x;
+  pointer-events: none;
+}
+
+/* Состояние отрыва: корешок отсоединяется по перфорации и уходит вниз с наклоном */
+.talon-ticket.talon--torn .talon-stub {
+  transform: translate3d(4px, 10px, 0) rotate(1.6deg);
+  opacity: 0.46;
+  pointer-events: none;
+}
+
+/* Зубчатая линия отрыва на верхней кромке оторванного корешка */
+.talon-ticket.talon--torn .talon-stub::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: -6px;
+  height: 6px;
+  background:
+    linear-gradient(45deg, var(--talon-paper) 50%, transparent 0) 0 0 / 10px 6px repeat-x,
+    linear-gradient(315deg, var(--talon-paper) 50%, transparent 0) 0 0 / 10px 6px repeat-x;
+  pointer-events: none;
+}
+
+/* Верхняя часть получает зубчатый нижний срез после отрыва */
+.talon-ticket.talon--torn .talon-perf {
+  opacity: 0.45;
+}
+
+.talon-stub-head {
+  font: 800 10px var(--font-mono);
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+  color: var(--talon-muted);
+}
+
+.talon-fields {
+  margin-top: 6px;
+}
+
+.talon-when-label {
+  margin-top: var(--space-2);
+  font-size: 12.5px;
+  font-weight: 500;
+  color: var(--talon-muted);
+}
+
+.talon-chips {
+  margin-top: 6px;
+}
+
+.talon-stub-foot {
+  margin-top: 10px;
+  padding-top: 8px;
+  border-top: 1.5px dotted var(--talon-line);
+}
+
+.talon-barcode {
+  display: block;
+  height: 13px;
+  width: 100%;
+  opacity: 0.72;
+  background: repeating-linear-gradient(
+    90deg,
+    var(--talon-ink) 0 2px,
+    transparent 2px 4px,
+    var(--talon-ink) 4px 5px,
+    transparent 5px 8px,
+    var(--talon-ink) 8px 11px,
+    transparent 11px 13px,
+    var(--talon-ink) 13px 14px,
+    transparent 14px 17px
+  );
+}
+
+/* Нижняя панель с кнопкой «Взять талон» и честной подписью макета */
+.talon-actions {
+  margin-top: calc(var(--space-4) + var(--space-2));
+}
+
+#sheet-talk .talon-go {
+  margin-top: 0;
+  background: var(--cta);
+  color: var(--talon-paper);
+  border-radius: var(--radius-cta);
+  box-shadow: 0 4px 0 var(--cta-lip), 0 8px 16px rgba(6, 59, 51, 0.26);
+  transition: transform var(--dur-press) var(--ease-press), background-color var(--dur-press) var(--ease-press);
+}
+
+#sheet-talk .talon-go:hover:not(:disabled) {
+  background: var(--cta-hover);
+  transform: translateY(-1px);
+}
+
+#sheet-talk .talon-go:active:not(:disabled) {
+  transform: translateY(2px);
+  box-shadow: 0 2px 0 var(--cta-lip);
+}
+
+#sheet-talk .talon-go:disabled {
+  background: var(--key-active-bot);
+  color: var(--talon-paper);
+  box-shadow: none;
+  opacity: 0.92;
+}
+
+#sheet-talk .talon-mock {
+  margin-top: var(--space-2);
+  font: 500 11.5px / 1.38 var(--font-mono);
+  color: var(--talon-muted);
+}
+
+@media (max-width: 420px) {
+  .talon-top,
+  .talon-stub {
+    padding-left: var(--space-3);
+    padding-right: var(--space-3);
+  }
+
+  .talon-perf {
+    padding-left: var(--space-3);
+    padding-right: var(--space-3);
+  }
+
+  #sheet-talk .talon-stamp {
+    width: 76px;
+    font-size: 10px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .talon-ticket.talon--torn .talon-stub {
+    transform: translateY(10px) !important;
+    opacity: 0.52 !important;
+  }
+}
