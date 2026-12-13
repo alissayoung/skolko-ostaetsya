@@ -91,6 +91,68 @@
   <!-- ▲ block:paths -->
 
   <!-- ▼ block:how (Claude) -->
+  <section class="how" id="how-block" aria-labelledby="how-title">
+    <div class="how-wrap">
+      <header class="how-head">
+        <p class="how-kicker" data-how="kicker">Касса не врёт, если видно, как она считает</p>
+        <h2 class="how-title" id="how-title" data-how="title">Как считает касса</h2>
+      </header>
+
+      <div class="how-grid">
+        <!-- Формула на кассовой ленте: живые числа выбранной профессии -->
+        <article class="formula" aria-labelledby="formula-h">
+          <span class="testtag testtag--how" data-how="test">тестовые данные</span>
+          <h3 class="formula-h" id="formula-h"><span data-how="formulaH">Формула</span> · <span id="how-prof">медсестра</span> · <span data-how="kok">Кокшетау</span></h3>
+          <ol class="formula-rows">
+            <li class="frow">
+              <span class="fop" aria-hidden="true">&nbsp;</span>
+              <span class="flabel"><b data-how="salary">Зарплата на руки</b><small data-how="salaryNote">типичная зарплата × 0,8 (налоги, примерно; проверим по закону)</small></span>
+              <span class="fval" id="how-net">0</span>
+            </li>
+            <li class="frow">
+              <span class="fop" aria-hidden="true">−</span>
+              <span class="flabel"><b data-how="rent">Аренда 1-комнатной</b><small data-how="rentNote">будет: срез объявлений krisha.kz вручную, с датой</small></span>
+              <span class="fval fval--neg" id="how-rent">0</span>
+            </li>
+            <li class="frow">
+              <span class="fop" aria-hidden="true">−</span>
+              <span class="flabel"><b data-how="trans">Проезд в месяц</b><small data-how="transNote">будет: тариф автобуса × поездки, с датой</small></span>
+              <span class="fval fval--neg" id="how-tr">0</span>
+            </li>
+            <li class="frow frow--total">
+              <span class="fop" aria-hidden="true">=</span>
+              <span class="flabel"><b data-how="left">Остаётся в месяц</b></span>
+              <span class="fval" id="how-left">0</span>
+            </li>
+          </ol>
+          <p class="formula-foot" data-how="foot">Зарплаты и вакансии будут из ручного среза hh.kz с датой. Сейчас все числа тестовые.</p>
+          <button type="button" class="how-own" id="how-own"><span data-how="own">Подставить свои цифры</span> <span aria-hidden="true">→</span></button>
+        </article>
+
+        <!-- Аннулированный чек: чего сайт не собирает -->
+        <article class="void" aria-labelledby="void-h">
+          <h3 class="void-h" id="void-h" data-how="voidH">Не собираем</h3>
+          <ul class="void-rows">
+            <li><span data-how="v1">Имя и фамилию</span></li>
+            <li><span data-how="v2">Номер телефона</span></li>
+            <li><span data-how="v3">Где ты находишься</span></li>
+            <li><span data-how="v4">Оценки и электронный дневник</span></li>
+            <li><span data-how="v5">Фото</span></li>
+          </ul>
+          <div class="void-stamp" aria-hidden="true" data-how="voidStamp">аннулировано</div>
+          <p class="void-foot" data-how="voidFoot">Для талона нужны только профессия, класс, номер школы и удобное время. Разговор организует профориентатор, в школе или онлайн в группе.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <footer class="zfoot" aria-label="О проекте">
+    <div class="zfoot-plate">
+      <p class="zfoot-big" data-how="closed">Смена закрыта</p>
+      <p class="zfoot-line" data-how="fair">Остаться или уехать — оба выбора нормальные. Касса только показывает цифры.</p>
+      <p class="zfoot-meta"><span data-how="meta">Хакатон YOUTHERA 2026 · кейс «Остаться — значит выбрать» · прототип</span></p>
+    </div>
+  </footer>
   <!-- ▲ block:how -->
 
   <div class="sheet-bg" id="sheet-bg" hidden></div>
