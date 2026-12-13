@@ -167,7 +167,9 @@
   --stagger-line: 52ms;
   --feed-step: 3px;         /* один шаг мотора = ряд точек */
   --dur-cut: 200ms;         /* качок после ножа */
-  --stamp-wait: 160ms;      /* пауза перед большим штампом */
+  --stamp-wait: 160ms;
+  --dur-tear: 560ms;        /* старый чек оторвали: падает и исчезает */
+  --tear-wait: 120ms;       /* новая бумага пошла, пока старая ещё падает */      /* пауза перед большим штампом */
   --delay-astana: 110ms;    /* итого: 110 + 1900 + 160 + 360 ≈ 2,5 с, штамп ставится на ~2,2 с */
   --dur-vac-stamp: 260ms;
   --dur-stamp: 360ms;
@@ -519,6 +521,7 @@ h1 {
 #verdict.verdict--wait {
   opacity: 0;
   transform: translateY(4px);
+  transition: none; /* старый вывод прячем сразу, новый проявится после печати */
 }
 
 /* Нож отрезал чек: бумага чуть проседает и качается на щели */
@@ -532,6 +535,39 @@ h1 {
   35% { transform: translateY(3px) rotate(-0.7deg); }
   70% { transform: translateY(1px) rotate(0.35deg); }
   100% { transform: translateY(0) rotate(0); }
+}
+
+/* Оторванный старый чек: рывок вниз, потом падает с поворотом и тает */
+.torn {
+  position: absolute;
+  z-index: 6;
+  pointer-events: none;
+  transform-origin: 50% 0;
+  will-change: transform, opacity;
+  animation: torn-fall var(--dur-tear) cubic-bezier(0.45, 0, 0.7, 0.2) forwards;
+}
+
+.torn--kok { --tear-dir: -1; }
+.torn--ast { --tear-dir: 1; }
+
+.torn * {
+  animation: none !important;
+  transition: none !important;
+}
+
+.torn .vac-stamp {
+  opacity: 0.92;
+  transform: rotate(-3.5deg);
+}
+
+.torn .receipt--ast .vac-stamp {
+  transform: rotate(3deg);
+}
+
+@keyframes torn-fall {
+  0% { transform: translate(0, 0) rotate(0); opacity: 1; }
+  16% { transform: translate(0, 9px) rotate(calc(var(--tear-dir) * 1.2deg)); opacity: 1; }
+  100% { transform: translate(calc(var(--tear-dir) * 40px), 180px) rotate(calc(var(--tear-dir) * 10deg)); opacity: 0; }
 }
 
 /* Лампочка на принтере мигает, пока идёт печать */
