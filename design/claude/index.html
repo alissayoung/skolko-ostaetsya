@@ -1,0 +1,469 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#9dbcae">
+<title>Сколько остаётся. Кокшетау</title>
+<style>
+/* ---------- Шрифты: свои файлы, без интернета. JetBrains Mono — чек, Manrope — всё остальное ---------- */
+@font-face{font-family:"JB";font-weight:500;font-display:swap;src:url(fonts/jetbrains-mono-cyrillic-ext-500-normal.woff2) format("woff2");unicode-range:U+0460-052F,U+1C80-1C8A,U+20B4,U+2DE0-2DFF,U+A640-A69F,U+FE2E-FE2F}
+@font-face{font-family:"JB";font-weight:500;font-display:swap;src:url(fonts/jetbrains-mono-cyrillic-500-normal.woff2) format("woff2");unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}
+@font-face{font-family:"JB";font-weight:500;font-display:swap;src:url(fonts/jetbrains-mono-latin-ext-500-normal.woff2) format("woff2");unicode-range:U+0100-02BA,U+20A0-20AB,U+20AD-20C0}
+@font-face{font-family:"JB";font-weight:500;font-display:swap;src:url(fonts/jetbrains-mono-latin-500-normal.woff2) format("woff2");unicode-range:U+0000-00FF,U+2000-206F,U+2116,U+2212}
+@font-face{font-family:"JB";font-weight:800;font-display:swap;src:url(fonts/jetbrains-mono-cyrillic-ext-800-normal.woff2) format("woff2");unicode-range:U+0460-052F,U+1C80-1C8A,U+20B4,U+2DE0-2DFF,U+A640-A69F,U+FE2E-FE2F}
+@font-face{font-family:"JB";font-weight:800;font-display:swap;src:url(fonts/jetbrains-mono-cyrillic-800-normal.woff2) format("woff2");unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}
+@font-face{font-family:"JB";font-weight:800;font-display:swap;src:url(fonts/jetbrains-mono-latin-ext-800-normal.woff2) format("woff2");unicode-range:U+0100-02BA,U+20A0-20AB,U+20AD-20C0}
+@font-face{font-family:"JB";font-weight:800;font-display:swap;src:url(fonts/jetbrains-mono-latin-800-normal.woff2) format("woff2");unicode-range:U+0000-00FF,U+2000-206F,U+2116,U+2212}
+@font-face{font-family:"MR";font-weight:500;font-display:swap;src:url(fonts/manrope-cyrillic-ext-500-normal.woff2) format("woff2");unicode-range:U+0460-052F,U+1C80-1C8A,U+20B4,U+2DE0-2DFF,U+A640-A69F,U+FE2E-FE2F}
+@font-face{font-family:"MR";font-weight:500;font-display:swap;src:url(fonts/manrope-cyrillic-500-normal.woff2) format("woff2");unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}
+@font-face{font-family:"MR";font-weight:500;font-display:swap;src:url(fonts/manrope-latin-500-normal.woff2) format("woff2");unicode-range:U+0000-00FF,U+2000-206F,U+2212}
+@font-face{font-family:"MR";font-weight:800;font-display:swap;src:url(fonts/manrope-cyrillic-ext-800-normal.woff2) format("woff2");unicode-range:U+0460-052F,U+1C80-1C8A,U+20B4,U+2DE0-2DFF,U+A640-A69F,U+FE2E-FE2F}
+@font-face{font-family:"MR";font-weight:800;font-display:swap;src:url(fonts/manrope-cyrillic-800-normal.woff2) format("woff2");unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}
+@font-face{font-family:"MR";font-weight:800;font-display:swap;src:url(fonts/manrope-latin-800-normal.woff2) format("woff2");unicode-range:U+0000-00FF,U+2000-206F,U+2212}
+
+/* ---------- Палитра «кассовый прилавок»: шалфей + тёплое пятно лампы, бумага, штамп, кобальт, латунь ---------- */
+:root{
+  --bg-top:#e3ebe1; --bg-bot:#8fb3a4;
+  --lamp:rgba(255,236,196,.85);
+  --paper:#fbf7ec; --paper-edge:#efe7d4; --ink:#26302c; --ink-soft:#6b746f;
+  --stamp:#c8402b; --cobalt:#1f44c9; --mustard:#e2a72e;
+  --brass-1:#d9bd85; --brass-2:#9c7a43; --brass-3:#6e5328;
+  --ui:"MR",system-ui,-apple-system,"Segoe UI",Roboto,"JB",sans-serif;
+  --mono:"JB",ui-monospace,"Cascadia Mono",Consolas,"Droid Sans Mono",monospace;
+  --ease:cubic-bezier(.2,.8,.2,1);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%}
+body{
+  font-family:var(--ui); color:var(--ink); -webkit-font-smoothing:antialiased;
+  background:
+    radial-gradient(60vmax 42vmax at 50% 46%, var(--lamp), transparent 62%),
+    linear-gradient(var(--bg-top), var(--bg-bot));
+  background-attachment:fixed; min-height:100%; overflow-x:hidden;
+}
+button,input,select{font:inherit;color:inherit}
+button{cursor:pointer;border:0;background:none}
+:focus-visible{outline:3px solid var(--cobalt);outline-offset:3px;border-radius:6px}
+
+.app{position:relative;max-width:1120px;margin:0 auto;padding:14px 16px 110px;min-height:100%}
+
+/* ---------- Шапка ---------- */
+.top{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.logo{display:flex;align-items:center;gap:9px;font-weight:800;font-size:15px;letter-spacing:-.01em}
+.logo i{width:18px;height:22px;background:var(--paper);border-radius:2px 2px 0 0;position:relative;box-shadow:0 2px 0 rgba(0,0,0,.08)}
+.logo i::before{content:"";position:absolute;left:4px;right:4px;top:5px;height:2px;background:var(--ink);box-shadow:0 5px 0 var(--ink),0 10px 0 var(--stamp)}
+.logo i::after{content:"";position:absolute;left:0;right:0;bottom:-4px;height:4px;
+  background:linear-gradient(135deg,var(--paper) 50%,transparent 0) 0 0/6px 4px repeat-x,linear-gradient(225deg,var(--paper) 50%,transparent 0) 0 0/6px 4px repeat-x}
+.lang{display:flex;background:rgba(255,255,255,.55);border-radius:999px;padding:3px;font:800 12px var(--mono);letter-spacing:.04em}
+.lang button{padding:7px 11px;border-radius:999px;color:var(--ink-soft);transition:background .25s,color .25s}
+.lang button[aria-pressed="true"]{background:var(--ink);color:var(--paper)}
+
+/* ---------- Заголовок ---------- */
+.head{margin:18px 0 12px;max-width:640px}
+h1{font-weight:800;font-size:clamp(26px,6.4vw,46px);line-height:1.02;letter-spacing:-.03em}
+.lead{margin-top:8px;color:#3d4843;font-size:clamp(14px,3.6vw,17px);line-height:1.4;max-width:520px}
+
+/* ---------- Клавиши кассы (выбор профессии) ---------- */
+.keys{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;padding:4px 2px 10px;margin:0 -16px;padding-left:16px;padding-right:16px;scroll-snap-type:x proximity}
+.keys::-webkit-scrollbar{display:none}
+.key{flex:0 0 auto;scroll-snap-align:start;font:800 13px var(--mono);letter-spacing:.02em;text-transform:uppercase;
+  padding:11px 14px 12px;border-radius:9px;background:linear-gradient(#fffdf6,#efe6d1);color:var(--ink);
+  box-shadow:0 4px 0 #b9ab8c,0 6px 12px rgba(30,40,35,.18);transition:transform .12s var(--ease),box-shadow .12s var(--ease),background .2s}
+.key:active{transform:translateY(3px);box-shadow:0 1px 0 #b9ab8c,0 2px 5px rgba(30,40,35,.18)}
+.key[aria-pressed="true"]{background:linear-gradient(#3a4a44,#26302c);color:var(--paper);box-shadow:0 4px 0 #111815,0 6px 14px rgba(30,40,35,.3)}
+
+/* ---------- Касса: латунная щель принтера и два чека ---------- */
+.stage{position:relative;margin-top:14px}
+.bigword{display:none;position:absolute;left:50%;top:36%;transform:translate(-50%,-50%);font:800 clamp(90px,24vw,260px)/.8 var(--ui);letter-spacing:-.06em;
+  color:rgba(255,255,255,.42);white-space:nowrap;pointer-events:none;user-select:none;z-index:0}
+.slot{position:relative;z-index:3;height:16px;border-radius:9px;margin:0 -6px;
+  background:linear-gradient(var(--brass-1),var(--brass-2) 55%,var(--brass-3));
+  box-shadow:0 3px 8px rgba(40,30,10,.35),inset 0 1px 0 rgba(255,255,255,.6)}
+.slot::after{content:"";position:absolute;left:10px;right:10px;top:7px;height:3px;border-radius:2px;background:#2b2112;box-shadow:inset 0 1px 2px #000}
+.receipts{position:relative;z-index:2;display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:-8px;padding:0 4px}
+.clip{overflow:hidden;padding:0 6px 26px}               /* чек выезжает из-под щели */
+.receipt{position:relative;background:var(--paper);font:500 clamp(10.5px,2.9vw,14px)/1.55 var(--mono);color:var(--ink);
+  padding:18px clamp(9px,2.6vw,20px) 16px;border-radius:2px 2px 0 0;
+  box-shadow:0 14px 22px -8px rgba(25,40,32,.35);
+  transform:translateY(-104%);transition:transform 1.05s var(--ease)}
+.receipt::after{content:"";position:absolute;left:0;right:0;bottom:-8px;height:8px;     /* зубчатый отрыв */
+  background:linear-gradient(135deg,var(--paper) 50%,transparent 0) 0 0/12px 8px repeat-x,linear-gradient(225deg,var(--paper) 50%,transparent 0) 0 0/12px 8px repeat-x}
+.printed .receipt{transform:none}
+.printed .clip:nth-child(2) .receipt{transition-delay:.16s}
+.r-city{text-align:center;font-weight:800;font-size:1.18em;letter-spacing:.06em;white-space:nowrap}
+.r-meta{text-align:center;color:var(--ink-soft);font-size:.86em}
+.r-hr{border:0;border-top:1.5px dashed #b9b09b;margin:8px 0}
+.r-hr.double{border-top:4px double var(--ink);margin:9px 0 6px}
+.r-prof{font-weight:800;text-transform:uppercase;margin-bottom:2px}
+.row{display:flex;justify-content:space-between;gap:6px;white-space:nowrap}
+.row span:first-child{overflow:hidden;text-overflow:ellipsis}
+.row .neg{color:#7a3b2f}
+.total{display:flex;flex-direction:column;align-items:flex-start}
+.total small{font-size:.8em;font-weight:800;letter-spacing:.08em}
+.total b{font-weight:800;font-size:clamp(20px,5.6vw,36px);line-height:1.05;letter-spacing:-.04em;font-variant-numeric:tabular-nums}
+.r-vac{margin-top:6px;color:var(--ink-soft);font-size:.86em}
+.r-foot{margin-top:6px;color:var(--ink-soft);font-size:.78em;line-height:1.3}
+.barcode{height:26px;margin-top:10px;opacity:.85;
+  background:repeating-linear-gradient(90deg,var(--ink) 0 2px,transparent 2px 4px,var(--ink) 4px 5px,transparent 5px 8px,var(--ink) 8px 11px,transparent 11px 12px)}
+
+/* штамп «больше на …» */
+.stampmark{position:absolute;right:6%;bottom:18px;z-index:4;width:clamp(78px,21vw,128px);aspect-ratio:1;border-radius:50%;
+  display:grid;place-items:center;text-align:center;color:var(--stamp);background:radial-gradient(circle,rgba(251,247,236,.94) 62%,rgba(251,247,236,.6) 70%);
+  border:3.5px solid currentColor;box-shadow:inset 0 0 0 4px var(--paper),inset 0 0 0 6.5px currentColor;
+  font:800 clamp(10px,2.7vw,15px)/1.1 var(--mono);letter-spacing:.02em;text-transform:uppercase;
+  transform:rotate(-14deg) scale(1.7);opacity:0;pointer-events:none}
+.stampmark.on{animation:stamp .38s var(--ease) forwards}
+@keyframes stamp{60%{transform:rotate(-14deg) scale(.92);opacity:.95}100%{transform:rotate(-14deg) scale(1);opacity:.95}}
+
+/* ---------- Вывод: деньги и шансы, без оценок ---------- */
+.verdict{position:relative;z-index:2;margin:6px 4px 0;font-size:clamp(14px,3.7vw,18px);line-height:1.4;max-width:640px}
+.verdict b{font-weight:800}
+.links{display:flex;gap:16px;margin:10px 4px 0;flex-wrap:wrap}
+.linkbtn{font-weight:800;font-size:14px;text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:4px;color:var(--ink)}
+
+/* ---------- Главная кнопка: прилипает к низу на телефоне ---------- */
+.cta-bar{position:fixed;left:0;right:0;bottom:0;z-index:20;padding:10px 16px calc(12px + env(safe-area-inset-bottom));
+  background:linear-gradient(rgba(143,179,164,0),rgba(143,179,164,.95) 40%)}
+.cta{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;max-width:560px;margin:0 auto;min-height:56px;padding:12px 18px;
+  border-radius:14px;background:var(--cobalt);color:#fff;font-weight:800;font-size:clamp(14px,3.8vw,17px);line-height:1.2;text-align:center;
+  box-shadow:0 5px 0 #13297a,0 10px 22px rgba(19,41,122,.35);transition:transform .12s var(--ease),box-shadow .12s var(--ease)}
+.cta:active{transform:translateY(4px);box-shadow:0 1px 0 #13297a,0 4px 10px rgba(19,41,122,.35)}
+.cta svg{flex:0 0 auto}
+
+.testtag{position:absolute;left:10px;top:-13px;z-index:5;transform:rotate(-3deg);background:rgba(226,167,46,.92);color:#2b2112;
+  font:800 10px var(--mono);letter-spacing:.08em;text-transform:uppercase;padding:4px 10px;box-shadow:0 2px 5px rgba(0,0,0,.15);pointer-events:none}
+
+/* ---------- Нижний лист: «свои цифры» и талон ---------- */
+.sheet-bg{position:fixed;inset:0;z-index:40;background:rgba(20,30,26,.4);opacity:0;pointer-events:none;transition:opacity .3s}
+.sheet{position:fixed;left:0;right:0;bottom:0;z-index:41;max-width:560px;margin:0 auto;max-height:88vh;overflow:auto;
+  background:var(--paper);border-radius:18px 18px 0 0;padding:18px 18px calc(22px + env(safe-area-inset-bottom));
+  transform:translateY(105%);transition:transform .42s var(--ease);box-shadow:0 -10px 30px rgba(0,0,0,.2)}
+.open .sheet-bg{opacity:1;pointer-events:auto}
+.sheet.show{transform:none}
+.sheet h2{font-weight:800;font-size:20px;letter-spacing:-.02em}
+.sheet p.note{margin-top:6px;color:var(--ink-soft);font-size:13.5px;line-height:1.4}
+.grab{width:42px;height:5px;border-radius:3px;background:#d8cfbb;margin:-6px auto 12px}
+.fields{display:grid;grid-template-columns:1fr 1fr;gap:10px 12px;margin-top:14px}
+.fields .col-h{font:800 12px var(--mono);letter-spacing:.06em;text-transform:uppercase}
+label.f{display:flex;flex-direction:column;gap:4px;font-size:13px;color:var(--ink-soft)}
+label.f input,label.f select{font:500 16px var(--mono);color:var(--ink);background:#fff;border:1.5px solid #d8cfbb;border-radius:9px;padding:10px 10px;width:100%;min-width:0}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.chip{font-weight:800;font-size:13px;padding:9px 12px;border-radius:999px;background:#fff;border:1.5px solid #d8cfbb}
+.chip[aria-pressed="true"]{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+.sheet .go{margin-top:16px;width:100%;min-height:52px;border-radius:12px;background:var(--ink);color:var(--paper);font-weight:800;font-size:16px}
+.ticket{position:relative;border:2px dashed #cfc5ae;border-radius:12px;padding:14px;margin-top:12px;background:#fffdf7}
+.ticket .tn{font:800 13px var(--mono);letter-spacing:.06em;color:var(--ink-soft)}
+.ticket .tp{font:800 18px var(--mono);margin-top:2px}
+.ticket .stampmark{bottom:auto;top:10px;right:14px;width:96px;color:var(--cobalt)}
+
+@media (min-width:980px){
+  .app{display:grid;grid-template-columns:minmax(320px,1fr) 1.55fr;column-gap:48px;align-content:start;
+       grid-template-areas:"top top" "head stage" "keys stage" "side stage" "cta stage";padding:22px 36px 32px}
+  .top{grid-area:top}.head{grid-area:head;margin:30px 0 14px}.keys{grid-area:keys}.side{grid-area:side}.stage{grid-area:stage}
+  .cta-bar{grid-area:cta}
+  .keys{flex-wrap:wrap;overflow:visible;margin:0;padding:4px 0 12px}
+  .stage{margin-top:40px;align-self:start}
+  .receipts{gap:28px;padding:0 14px}
+  .verdict{margin:12px 0 0}.links{margin:12px 0 0}
+  .cta-bar{position:static;background:none;padding:22px 0 0}
+  .cta{margin:0;justify-content:flex-start;text-align:left}
+  .bigword{display:block;top:auto;bottom:-190px;transform:translateX(-50%);font-size:clamp(130px,15vw,230px)}
+}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{transition:none!important;animation:none!important}
+  .stampmark.on{opacity:.88;transform:rotate(-14deg)}
+}
+</style>
+</head>
+<body>
+<main class="app" id="app">
+  <header class="top">
+    <div class="logo"><i aria-hidden="true"></i><span data-t="brand">Сколько остаётся</span></div>
+    <div class="lang" role="group" aria-label="Язык / Тіл">
+      <button type="button" data-lang="kk" aria-pressed="false">ҚАЗ</button>
+      <button type="button" data-lang="ru" aria-pressed="true">РУС</button>
+    </div>
+  </header>
+
+  <section class="head">
+    <h1 data-t="title">Сколько остаётся в&nbsp;месяц?</h1>
+    <p class="lead" data-t="lead">Выбери профессию. Касса вычтет жильё и&nbsp;проезд из&nbsp;зарплаты в&nbsp;Кокшетау и&nbsp;в&nbsp;Астане.</p>
+  </section>
+
+  <nav class="keys" id="keys" aria-label="Профессия"></nav>
+
+  <section class="stage" aria-live="polite">
+    <div class="bigword" aria-hidden="true">300 км</div>
+    <div class="testtag" data-t="test">тестовые данные</div>
+    <div class="slot" aria-hidden="true"></div>
+    <div class="receipts" id="receipts">
+      <div class="clip"><article class="receipt" id="r-kok"></article></div>
+      <div class="clip"><article class="receipt" id="r-ast"></article></div>
+      <div class="stampmark" id="stamp"></div>
+    </div>
+  </section>
+
+  <section class="side">
+    <p class="verdict" id="verdict"></p>
+    <div class="links">
+      <button type="button" class="linkbtn" id="own" data-t="own">Свои цифры</button>
+      <button type="button" class="linkbtn" id="how" data-t="how">Откуда цифры?</button>
+    </div>
+  </section>
+
+  <div class="cta-bar">
+    <button type="button" class="cta" id="cta">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"/></svg>
+      <span id="cta-text"></span>
+    </button>
+  </div>
+</main>
+
+<div class="sheet-bg" id="sheet-bg"></div>
+
+<!-- Лист «Свои цифры» -->
+<section class="sheet" id="sheet-own" role="dialog" aria-modal="true" aria-labelledby="own-h">
+  <div class="grab"></div>
+  <h2 id="own-h" data-t="ownH">Свои цифры</h2>
+  <p class="note" data-t="ownNote">Например, если будешь жить с&nbsp;родителями, аренда — 0.</p>
+  <div class="chips"><button type="button" class="chip" id="parents" aria-pressed="false" data-t="parents">Живу с родителями в Кокшетау</button></div>
+  <div class="fields">
+    <div class="col-h" data-t="kok">Кокшетау</div><div class="col-h" data-t="ast">Астана</div>
+    <label class="f"><span data-t="salary">Зарплата</span><input inputmode="numeric" id="in-sal-kok"></label>
+    <label class="f"><span data-t="salary">Зарплата</span><input inputmode="numeric" id="in-sal-ast"></label>
+    <label class="f"><span data-t="rent">Аренда 1-комн.</span><input inputmode="numeric" id="in-rent-kok"></label>
+    <label class="f"><span data-t="rent">Аренда 1-комн.</span><input inputmode="numeric" id="in-rent-ast"></label>
+    <label class="f"><span data-t="trans">Проезд</span><input inputmode="numeric" id="in-tr-kok"></label>
+    <label class="f"><span data-t="trans">Проезд</span><input inputmode="numeric" id="in-tr-ast"></label>
+  </div>
+  <button type="button" class="go" id="own-go" data-t="reprint">Пробить заново</button>
+</section>
+
+<!-- Лист «Талон на разговор» -->
+<section class="sheet" id="sheet-talk" role="dialog" aria-modal="true" aria-labelledby="talk-h">
+  <div class="grab"></div>
+  <h2 id="talk-h" data-t="talkH">Талон на разговор</h2>
+  <p class="note" data-t="talkNote">Имя и телефон не нужны. Разговор проходит в школе или онлайн в группе, его организует профориентатор.</p>
+  <div class="ticket" id="ticket">
+    <div class="tn" id="t-num"></div>
+    <div class="tp" id="t-prof"></div>
+    <div class="fields" style="grid-template-columns:1fr 1fr">
+      <label class="f"><span data-t="grade">Класс</span><select id="t-grade"><option>9</option><option selected>10</option><option>11</option></select></label>
+      <label class="f"><span data-t="school">Школа №</span><input inputmode="numeric" id="t-school" placeholder="—"></label>
+    </div>
+    <div class="chips" id="t-when"></div>
+    <div class="stampmark" id="t-stamp"></div>
+  </div>
+  <button type="button" class="go" id="talk-go" data-t="take">Взять талон</button>
+  <p class="note" data-t="mock">В макете заявка никуда не отправляется.</p>
+</section>
+
+<script>
+/* ======================================================================
+   ТЕСТОВЫЕ ДАННЫЕ. Не настоящие. Команда заменит их ручными срезами
+   hh.kz и krisha.kz с датой. Зарплата — до налогов, ₸ в месяц.
+   ====================================================================== */
+const DATA = {
+  netRatio: 0.8, // «на руки» ≈ 80% — приблизительно, проверить по официальному калькулятору РК
+  cities: {
+    kok: { rent: 120000, transport: 5000 },
+    ast: { rent: 240000, transport: 8000 }
+  },
+  professions: [
+    { id:"nurse",  ru:"Медсестра",   ruWith:"медсестрой",  kk:"Медбике",         kkWith:"медбикемен",       kok:260000, ast:380000, vk:12, va:90  },
+    { id:"teacher",ru:"Учитель",     ruWith:"учителем",    kk:"Мұғалім",         kkWith:"мұғаліммен",       kok:300000, ast:400000, vk:25, va:140 },
+    { id:"elec",   ru:"Электрик",    ruWith:"электриком",  kk:"Электрик",        kkWith:"электрикпен",      kok:330000, ast:480000, vk:18, va:120 },
+    { id:"weld",   ru:"Сварщик",     ruWith:"сварщиком",   kk:"Дәнекерлеуші",    kkWith:"дәнекерлеушімен",  kok:380000, ast:520000, vk:15, va:80  },
+    { id:"dev",    ru:"Программист", ruWith:"программистом",kk:"Бағдарламашы",   kkWith:"бағдарламашымен",  kok:350000, ast:700000, vk:4,  va:210 },
+    { id:"acc",    ru:"Бухгалтер",   ruWith:"бухгалтером", kk:"Бухгалтер",       kkWith:"бухгалтермен",     kok:280000, ast:420000, vk:10, va:150 },
+    { id:"cook",   ru:"Повар",       ruWith:"поваром",     kk:"Аспаз",           kkWith:"аспазбен",         kok:230000, ast:350000, vk:20, va:170 },
+    { id:"police", ru:"Полицейский", ruWith:"полицейским", kk:"Полицей",         kkWith:"полицеймен",       kok:320000, ast:400000, vk:8,  va:40  }
+  ]
+};
+
+/* Тексты. Казахский — черновик, проверить носителем языка. */
+const T = {
+  ru:{ brand:"Сколько остаётся", title:"Сколько остаётся в месяц?",
+       lead:"Выбери профессию. Касса вычтет жильё и проезд из зарплаты в Кокшетау и в Астане.",
+       kok:"Кокшетау", ast:"Астана", cash:"КАССА", check:"ЧЕК",
+       salary:"Зарплата", net:"на руки, после налогов (примерно)", rent:"Аренда", trans:"Проезд", left:"ОСТАЁТСЯ В МЕСЯЦ",
+       vac:"Вакансий сейчас", more:"больше на", own:"Свои цифры", how:"Откуда цифры?",
+       cta:(p)=>`Поговорить 15 минут с ${p} из Кокшетау`,
+       vMoney:(c,d)=>`В ${c} остаётся на <b>${d}</b> больше.`, vSame:"Остаётся почти одинаково.",
+       vVac:(c,x)=>`Вакансий больше в ${c}: в ${x} раза.`,
+       cityIn:{kok:"Кокшетау",ast:"Астане"},
+       ownH:"Свои цифры", ownNote:"Например, если будешь жить с родителями, аренда — 0.", parents:"Живу с родителями в Кокшетау",
+       reprint:"Пробить заново", talkH:"Талон на разговор",
+       talkNote:"Имя и телефон не нужны. Разговор проходит в школе или онлайн в группе, его организует профориентатор.",
+       grade:"Класс", school:"Школа №", when:["После уроков","В субботу","Онлайн"], take:"Взять талон", taken:"Записан",
+       done:"Профориентатор передаст время через школу.", mock:"В макете заявка никуда не отправляется.",
+       test:"тестовые данные", talon:"ТАЛОН",
+       howText:"Сейчас цифры тестовые. В рабочей версии: зарплаты — срез hh.kz, аренда — срез krisha.kz, у каждой цифры дата." },
+  kk:{ brand:"Қанша қалады", title:"Айына қанша қалады?",
+       lead:"Мамандықты таңда. Касса Көкшетау мен Астанадағы жалақыдан тұрғын үй мен жол ақысын шегереді.",
+       kok:"Көкшетау", ast:"Астана", cash:"КАССА", check:"ЧЕК",
+       salary:"Жалақы", net:"қолға, салықтан кейін (шамамен)", rent:"Пәтер", trans:"Жол ақысы", left:"АЙЫНА ҚАЛАДЫ",
+       vac:"Қазір бос орын", more:"артық", own:"Өз сандарым", how:"Сандар қайдан?",
+       cta:(p)=>`Көкшетаулық ${p} 15 минут сөйлесу`,
+       vMoney:(c,d)=>`${c} <b>${d}</b> артық қалады.`, vSame:"Шамамен бірдей қалады.",
+       vVac:(c,x)=>`Бос орын ${c} көбірек: ${x} есе.`,
+       cityIn:{kok:"Көкшетауда",ast:"Астанада"},
+       ownH:"Өз сандарым", ownNote:"Мысалы, ата-анаңмен тұрсаң, пәтер ақысы — 0.", parents:"Көкшетауда ата-анаммен тұрамын",
+       reprint:"Қайта есептеу", talkH:"Сөйлесуге талон",
+       talkNote:"Аты-жөнің мен телефоның керек емес. Әңгіме мектепте немесе онлайн топта өтеді, оны кәсіби бағдар беруші ұйымдастырады.",
+       grade:"Сынып", school:"Мектеп №", when:["Сабақтан кейін","Сенбіде","Онлайн"], take:"Талон алу", taken:"Жазылды",
+       done:"Уақытты мектеп арқылы хабарлайды.", mock:"Макетте өтінім ешқайда жіберілмейді.",
+       test:"тестілік деректер", talon:"ТАЛОН",
+       howText:"Қазір сандар тестілік. Жұмыс нұсқасында: жалақы — hh.kz, пәтер — krisha.kz, әр санның күні бар." }
+};
+
+/* ---------- Состояние ---------- */
+let lang = "ru", profId = "nurse", own = null; // own — «свои цифры» или null
+const $ = (s)=>document.querySelector(s);
+const prof = ()=>DATA.professions.find(p=>p.id===profId) || DATA.professions[0];
+
+/* Число из любого ввода: пусто, буквы, минус, огромное → безопасное целое ≥ 0 */
+function num(v){ const n = Math.round(Number(String(v).replace(/[^\d.]/g,""))); return Number.isFinite(n) ? Math.min(Math.max(n,0), 99_999_999) : 0; }
+const fmt = (n)=> (n<0?"−":"") + Math.abs(Math.round(n)).toLocaleString("ru-RU").replace(/ /g," ");
+
+/* Главный расчёт: на руки − аренда − проезд */
+function calc(city){
+  const p = prof(), c = DATA.cities[city];
+  const gross = own ? own[city].sal : p[city];
+  const rent  = own ? own[city].rent : c.rent;
+  const tr    = own ? own[city].tr   : c.transport;
+  const net = Math.round(gross * DATA.netRatio);
+  return { net, rent, tr, left: net - rent - tr, vac: city==="kok" ? p.vk : p.va };
+}
+
+/* ---------- Рисуем чек ---------- */
+function receiptHTML(city, r, no){
+  const t = T[lang], p = prof();
+  return `
+    <div class="r-city">${t[city].toUpperCase()}</div>
+    <div class="r-meta">${t.cash} · ${t.check} № ${String(no).padStart(4,"0")}<br>${today}</div>
+    <hr class="r-hr">
+    <div class="r-prof">${p[lang]}</div>
+    <div class="row"><span>${t.salary}*</span><span>${fmt(r.net)}</span></div>
+    <div class="row"><span>${t.rent}</span><span class="neg">${fmt(-r.rent)}</span></div>
+    <div class="row"><span>${t.trans}</span><span class="neg">${fmt(-r.tr)}</span></div>
+    <hr class="r-hr double">
+    <div class="total"><small>${t.left}</small><b data-to="${r.left}">0 ₸</b></div>
+    <div class="r-vac">${t.vac}: ${r.vac}</div>
+    <div class="barcode" aria-hidden="true"></div>
+    <div class="r-foot">* ${t.net}</div>`;
+}
+
+/* Цифры «докручиваются», как на кассе */
+function roll(el){
+  const to = Number(el.dataset.to), t0 = performance.now(), dur = matchMedia("(prefers-reduced-motion: reduce)").matches ? 0 : 700;
+  (function step(now){
+    const k = dur ? Math.min((now - t0)/dur, 1) : 1, e = 1 - Math.pow(1-k, 3);
+    el.textContent = fmt(to*e) + " ₸";
+    if (k < 1) requestAnimationFrame(step);
+  })(t0);
+}
+
+let checkNo = 1;
+const today = new Date().toLocaleDateString("ru-RU");
+function print(){
+  const t = T[lang], box = $("#receipts"), st = $("#stamp");
+  const a = calc("kok"), b = calc("ast");
+  box.classList.remove("printed"); st.classList.remove("on");
+  void box.offsetWidth;                                   // перезапуск анимации печати
+  $("#r-kok").innerHTML = receiptHTML("kok", a, checkNo);
+  $("#r-ast").innerHTML = receiptHTML("ast", b, checkNo+1);
+  checkNo += 2;
+  requestAnimationFrame(()=>box.classList.add("printed"));
+  setTimeout(()=>document.querySelectorAll(".total b").forEach(roll), 650);
+
+  // Штамп и вывод: только факты, без «хорошо/плохо»
+  const diff = a.left - b.left, winner = diff >= 0 ? "kok" : "ast";
+  const v = [];
+  if (Math.abs(diff) < 5000) { st.style.visibility = "hidden"; v.push(t.vSame); }
+  else {
+    st.style.visibility = "visible";
+    st.innerHTML = `${t.more}<br>${fmt(Math.abs(diff))}&nbsp;₸`;
+    st.style.left = winner === "kok" ? "28%" : "auto"; st.style.right = winner === "kok" ? "auto" : "6%";
+    setTimeout(()=>st.classList.add("on"), 1400);
+    v.push(t.vMoney(t.cityIn[winner], fmt(Math.abs(diff)) + " ₸"));
+  }
+  const va = Math.max(a.vac,b.vac), vb = Math.max(1, Math.min(a.vac,b.vac));
+  if (va/vb >= 1.5) v.push(t.vVac(t.cityIn[a.vac > b.vac ? "kok" : "ast"], (va/vb).toFixed(1).replace(".0","").replace(".",",")));
+  $("#verdict").innerHTML = v.join(" ");
+  $("#cta-text").textContent = t.cta(prof()[lang==="ru" ? "ruWith" : "kkWith"]);
+}
+
+/* ---------- Клавиши профессий ---------- */
+function drawKeys(){
+  $("#keys").innerHTML = DATA.professions.map(p =>
+    `<button type="button" class="key" data-id="${p.id}" aria-pressed="${p.id===profId}">${p[lang]}</button>`).join("");
+}
+$("#keys").addEventListener("click", e=>{
+  const k = e.target.closest(".key"); if (!k) return;
+  profId = k.dataset.id; own = null;
+  document.querySelectorAll(".key").forEach(b=>b.setAttribute("aria-pressed", b===k));
+  print();
+});
+
+/* ---------- Язык ---------- */
+function setLang(l){
+  lang = l; document.documentElement.lang = l;
+  document.querySelectorAll("[data-lang]").forEach(b=>b.setAttribute("aria-pressed", b.dataset.lang===l));
+  document.querySelectorAll("[data-t]").forEach(el=>{ const v = T[l][el.dataset.t]; if (typeof v === "string") el.innerHTML = v; });
+  drawKeys(); print();
+}
+document.querySelectorAll("[data-lang]").forEach(b=>b.addEventListener("click", ()=>setLang(b.dataset.lang)));
+
+/* ---------- Нижние листы ---------- */
+function openSheet(id){ document.body.classList.add("open"); $(id).classList.add("show"); }
+function closeSheets(){ document.body.classList.remove("open"); document.querySelectorAll(".sheet").forEach(s=>s.classList.remove("show")); }
+$("#sheet-bg").addEventListener("click", closeSheets);
+addEventListener("keydown", e=>{ if (e.key === "Escape") closeSheets(); });
+
+$("#own").addEventListener("click", ()=>{
+  const a = calc("kok"), b = calc("ast"), p = prof();
+  const cur = own || { kok:{sal:p.kok,rent:a.rent,tr:a.tr}, ast:{sal:p.ast,rent:b.rent,tr:b.tr} };
+  [["sal-kok",cur.kok.sal],["sal-ast",cur.ast.sal],["rent-kok",cur.kok.rent],["rent-ast",cur.ast.rent],["tr-kok",cur.kok.tr],["tr-ast",cur.ast.tr]]
+    .forEach(([id,v])=>$("#in-"+id).value = v);
+  $("#parents").setAttribute("aria-pressed", String(cur.kok.rent === 0));
+  openSheet("#sheet-own");
+});
+$("#parents").addEventListener("click", e=>{
+  const on = e.currentTarget.getAttribute("aria-pressed") !== "true";
+  e.currentTarget.setAttribute("aria-pressed", on);
+  $("#in-rent-kok").value = on ? 0 : DATA.cities.kok.rent;
+});
+$("#own-go").addEventListener("click", ()=>{
+  const g = (id)=>num($("#in-"+id).value);
+  own = { kok:{sal:g("sal-kok"),rent:g("rent-kok"),tr:g("tr-kok")}, ast:{sal:g("sal-ast"),rent:g("rent-ast"),tr:g("tr-ast")} };
+  closeSheets(); setTimeout(print, 250);
+});
+$("#how").addEventListener("click", ()=>alert(T[lang].howText));
+
+let ticketNo = 17;
+$("#cta").addEventListener("click", ()=>{
+  const t = T[lang];
+  $("#t-num").textContent = `${t.talon} № ${String(ticketNo).padStart(3,"0")}`;
+  $("#t-prof").textContent = `${prof()[lang]} · ${t.kok}`;
+  $("#t-when").innerHTML = t.when.map((w,i)=>`<button type="button" class="chip" aria-pressed="${i===0}">${w}</button>`).join("");
+  $("#t-stamp").classList.remove("on"); $("#t-stamp").innerHTML = "";
+  $("#talk-go").disabled = false; $("#talk-go").textContent = t.take;
+  openSheet("#sheet-talk");
+});
+$("#t-when").addEventListener("click", e=>{
+  const c = e.target.closest(".chip"); if (!c) return;
+  e.currentTarget.querySelectorAll(".chip").forEach(b=>b.setAttribute("aria-pressed", b===c));
+});
+$("#talk-go").addEventListener("click", e=>{
+  const t = T[lang], s = $("#t-stamp");
+  s.innerHTML = `${t.taken}<br>№ ${String(ticketNo).padStart(3,"0")}`; s.classList.add("on");
+  e.currentTarget.disabled = true; e.currentTarget.textContent = t.done; ticketNo++;
+});
+
+/* ---------- Старт ---------- */
+setLang("ru");
+</script>
+</body>
+</html>
