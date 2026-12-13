@@ -162,15 +162,15 @@
   --ease-press: cubic-bezier(0.2, 0.8, 0.2, 1);
   --ease-stamp: cubic-bezier(0.22, 1.12, 0.36, 1);
   --dur-press: 120ms;
-  --dur-feed: 1000ms;       /* вся подача бумаги одного чека */
+  --dur-feed: 1900ms;       /* вся подача бумаги одного чека */
   --dur-line: 220ms;
   --stagger-line: 52ms;
   --feed-step: 3px;         /* один шаг мотора = ряд точек */
   --dur-cut: 200ms;         /* качок после ножа */
-  --stamp-wait: 110ms;      /* пауза перед большим штампом */
-  --delay-astana: 90ms;     /* итого: 90 + 1000 + 110 + 300 = 1,5 с */
+  --stamp-wait: 160ms;      /* пауза перед большим штампом */
+  --delay-astana: 110ms;    /* итого: 110 + 1900 + 160 + 360 ≈ 2,5 с, штамп ставится на ~2,2 с */
   --dur-vac-stamp: 260ms;
-  --dur-stamp: 300ms;
+  --dur-stamp: 360ms;
   --dur-sheet: 340ms;
   --dur-roll: 460ms;
 }
