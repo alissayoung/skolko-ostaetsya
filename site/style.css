@@ -115,11 +115,12 @@
   --ink-soft: #4e5954;
   --ink-lead: #2d3934;
 
-  /* Цвета городов и акценты */
+  /* Цвета городов и акценты: зелёный для Кокшетау и главной кнопки, синий только для Астаны */
   --kok: #0a5c50;
   --ast: #1d3fb8;
-  --cta: #1d3fb8;
-  --cta-lip: #122878;
+  --cta: #0a5c50;
+  --cta-hover: #0d6e60;
+  --cta-lip: #063b33;
   --stamp: #b33220;
   --neg: #8a2b1d;
   --tape: #e2a72e;
@@ -223,7 +224,7 @@ button:disabled {
 }
 
 :focus-visible {
-  outline: 3px solid var(--ast);
+  outline: 3px solid var(--kok);
   outline-offset: 3px;
   border-radius: var(--radius-sm);
 }
@@ -863,18 +864,18 @@ svg.city {
   font-size: clamp(14px, 3.7vw, 16.5px);
   line-height: 1.22;
   text-align: center;
-  box-shadow: 0 5px 0 var(--cta-lip), 0 10px 20px rgba(18, 40, 120, 0.32);
+  box-shadow: 0 5px 0 var(--cta-lip), 0 10px 20px rgba(6, 59, 51, 0.34);
   transition: transform var(--dur-press) var(--ease-press), background-color var(--dur-press) var(--ease-press);
 }
 
 .cta:hover {
   transform: translateY(-1px);
-  background: #2449cc;
+  background: var(--cta-hover);
 }
 
 .cta:active {
   transform: translateY(3px);
-  box-shadow: 0 2px 0 var(--cta-lip), 0 4px 10px rgba(18, 40, 120, 0.3);
+  box-shadow: 0 2px 0 var(--cta-lip), 0 4px 10px rgba(6, 59, 51, 0.3);
 }
 
 .cta svg {
@@ -1013,7 +1014,7 @@ label.f select {
 
 label.f input:focus-visible,
 label.f select:focus-visible {
-  border-color: var(--ast);
+  border-color: var(--kok);
 }
 
 .form-error {
@@ -1159,7 +1160,7 @@ label.f select:focus-visible {
   left: auto;
   width: 92px;
   font-size: 11.5px;
-  color: var(--ast);
+  color: var(--kok);
 }
 
 /* ==========================================================================
