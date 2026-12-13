@@ -525,6 +525,7 @@
     delete ownByProf[profId];
     closeSheets();
     setTimeout(printReceipts, reducedMotion() ? 0 : 180);
+    emit(); // блоки ниже пересчитают свои числа
   });
 
   $("#own-form").addEventListener("submit", (e) => {
@@ -548,6 +549,7 @@
     };
     closeSheets();
     setTimeout(printReceipts, reducedMotion() ? 0 : 200);
+    emit(); // блоки ниже пересчитают свои числа
   });
 
   /* Лист «Откуда цифры?» */
