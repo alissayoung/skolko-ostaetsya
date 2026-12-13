@@ -74,8 +74,6 @@
   render();
   section.hidden = false;
   document.addEventListener('sko:change', render);
-  document.getElementById('own-form')?.addEventListener('submit', render);
-  document.getElementById('own-reset')?.addEventListener('click', render);
 
   if (!sko.reducedMotion() && 'IntersectionObserver' in window) {
     printer.classList.add('lenta-waiting');
