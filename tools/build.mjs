@@ -47,13 +47,35 @@ function build() {
   }
 
   const [page, sheet, app] = required.map(path => missing.has(path) ? '' : read(path));
-  const css = sheet.replace(/url\(\s*(['"]?)(\.?\/?(?:fonts|assets)\/[^'"()]+?)\1\s*\)/gi,
+  const sheets = [sheet];
+  const programs = [app];
+
+  function block(path) {
+    const file = `site/${path}`;
+    if (existsSync(file)) return read(file);
+    missing.add(file);
+    return '';
+  }
+
+  let html = page.replace(/<link\b[^>]*>/gi, tag => {
+    const href = tag.match(/\shref\s*=\s*(["'])\.?\/?(blocks\/[\w.-]+\.css)(?:[?#][^"']*)?\1/i);
+    if (!href || !/\srel\s*=\s*(["'])stylesheet\1/i.test(tag)) return tag;
+    sheets.push(block(href[2]));
+    return '';
+  });
+  html = html.replace(/<script\b[^>]*\ssrc\s*=\s*(["'])\.?\/?(app\.js|blocks\/[\w.-]+\.js)(?:[?#][^"']*)?\1[^>]*>\s*<\/script\s*>/gi,
+    (_, quote, path) => {
+      if (path !== 'app.js') programs.push(block(path));
+      return '';
+    });
+
+  const css = sheets.join('\n').replace(/url\(\s*(['"]?)(?:\.\.\/)?(\.?\/?(?:fonts|assets)\/[^'"()]+?)\1\s*\)/gi,
     (original, quote, url) => {
       const path = asset(url);
       return path ? `url("${dataUrl(path)}")` : original;
     });
 
-  let html = page.replace(/<img\b[^>]*>/gi, tag => {
+  html = html.replace(/<img\b[^>]*>/gi, tag => {
     const src = tag.match(/\ssrc\s*=\s*(["'])(\.?\/?assets\/[^"']+\.svg(?:[?#][^"']*)?)\1/i);
     if (!src) return tag;
     const path = asset(src[2]);
@@ -77,7 +99,6 @@ function build() {
     }
     return tag.replace(href, () => dataUrl(path));
   });
-  html = html.replace(/<script\b[^>]*\ssrc\s*=\s*(["'])\.?\/?app\.js(?:[?#][^"']*)?\1[^>]*>\s*<\/script\s*>/gi, '');
   if (missing.size) throw new Error(`Не хватает файлов: ${[...missing].join(', ')}.`);
 
   const extra = [...unused].map(path => path.endsWith('.svg')
@@ -89,7 +110,7 @@ function build() {
   else html = html.replace(/^(<!doctype[^>]*>)?/i, start => `${start}\n${style}`);
 
   const scripts = `${extra}\n<script>window.SITE_DATA = ${readData(json)};</script>\n` +
-    `<script>\n${app.replace(/<\/script/gi, '<\\/script')}\n</script>\n`;
+    programs.map(source => `<script>\n${source.replace(/<\/script/gi, '<\\/script')}\n</script>\n`).join('');
   html = html.replace(/<\/body>|<\/html>|$/i, end => scripts + end);
   mkdirSync('dist', { recursive: true });
   writeFileSync('dist/index.html', html);

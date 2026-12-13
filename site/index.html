@@ -85,6 +85,31 @@
 
   <!-- Блоки ниже первого экрана. Каждый агент правит ТОЛЬКО свой участок между метками. -->
   <!-- ▼ block:lenta (Codex) -->
+  <section class="lenta" id="lenta" aria-labelledby="lenta-title" hidden>
+    <div class="lenta-printer">
+      <div class="lenta-slot"><span class="lenta-tape"></span></div>
+      <div class="lenta-feed">
+        <div class="lenta-paper">
+          <header class="lenta-head">
+            <img class="lenta-kok" src="assets/kokshetau.svg" alt="" width="140" height="48" loading="lazy">
+            <h2 id="lenta-title"></h2>
+            <p class="lenta-unit"></p>
+            <img class="lenta-ast" src="assets/astana.svg" alt="" width="140" height="48" loading="lazy">
+          </header>
+          <p class="lenta-hint" id="lenta-hint"></p>
+          <div class="lenta-grid lenta-columns" aria-hidden="true">
+            <span class="lenta-job"></span><span class="lenta-kok"></span>
+            <span class="lenta-difference"></span><span class="lenta-ast"></span>
+          </div>
+          <div class="lenta-rows" role="group" aria-describedby="lenta-hint" aria-labelledby="lenta-title"></div>
+          <div class="lenta-grid lenta-total">
+            <span class="lenta-job"></span><span class="lenta-kok"></span><span class="lenta-ast"></span>
+          </div>
+          <div class="lenta-barcode" aria-hidden="true"></div>
+        </div>
+      </div>
+    </div>
+  </section>
   <!-- ▲ block:lenta -->
 
   <!-- ▼ block:paths (Antigravity) -->
