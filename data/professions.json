@@ -1,0 +1,82 @@
+{
+  "nurse": {
+    "kokshetau": {
+      "salary": { "value": 240000, "source": "ТЕСТОВЫЕ ДАННЫЕ", "date": null, "isTest": true },
+      "vacancies": { "value": 12, "source": "ТЕСТОВЫЕ ДАННЫЕ", "date": null, "isTest": true }
+    },
+    "astana": {
+      "salary": { "value": 320000, "source": "ТЕСТОВЫЕ ДАННЫЕ", "date": null, "isTest": true },
+      "vacancies": { "value": 48, "source": "ТЕСТОВЫЕ ДАННЫЕ", "date": null, "isTest": true }
+    }
+  },
+  "teacher": {
+    "kokshetau": {
+      "salary": { "value": 300000, "source": "ТЕСТОВЫЕ ДАННЫЕ", "date": null, "isTest": true },
+      "vacancies": { "value": 9, "source": "ТЕСТОВЫЕ ДАННЫЕ", "date": null, "isTest": true }
+    },
+    "astana": {
+      "salary": { "value": 400000, "source": "ТЕСТОВЫЕ ДАННЫЕ", "date": null, "isTest": true },
+      "vacancies": { "value": 36, "source": "ТЕСТОВЫЕ ДАННЫЕ", "date": null, "isTest": true }
+    }
+  },
+  "electrician": {
+    "kokshetau": {
+      "salary": { "value": 280000, "source": "ТЕСТОВЫЕ ДАННЫЕ", "date": null, "isTest": true },
+      "vacancies": { "value": 7, "source": "ТЕСТОВЫЕ ДАННЫЕ", "date": null, "isTest": true }
+    },
+    "astana": {
+      "salary": { "value": 420000, "source": "ТЕСТОВЫЕ ДАННЫЕ", "date": null, "isTest": true },
+      "vacancies": { "value": 31, "source": "ТЕСТОВЫЕ ДАННЫЕ", "date": null, "isTest": true }
+    }
+  },
+  "welder": {
+    "kokshetau": {
+      "salary": { "value": 350000, "source": "ТЕСТОВЫЕ ДАННЫЕ", "date": null, "isTest": true },
+      "vacancies": { "value": 6, "source": "ТЕСТОВЫЕ ДАННЫЕ", "date": null, "isTest": true }
+    },
+    "astana": {
+      "salary": { "value": 470000, "source": "ТЕСТОВЫЕ ДАННЫЕ", "date": null, "isTest": true },
+      "vacancies": { "value": 22, "source": "ТЕСТОВЫЕ ДАННЫЕ", "date": null, "isTest": true }
+    }
+  },
+  "programmer": {
+    "kokshetau": {
+      "salary": { "value": 400000, "source": "ТЕСТОВЫЕ ДАННЫЕ", "date": null, "isTest": true },
+      "vacancies": { "value": 4, "source": "ТЕСТОВЫЕ ДАННЫЕ", "date": null, "isTest": true }
+    },
+    "astana": {
+      "salary": { "value": 650000, "source": "ТЕСТОВЫЕ ДАННЫЕ", "date": null, "isTest": true },
+      "vacancies": { "value": 83, "source": "ТЕСТОВЫЕ ДАННЫЕ", "date": null, "isTest": true }
+    }
+  },
+  "accountant": {
+    "kokshetau": {
+      "salary": { "value": 290000, "source": "ТЕСТОВЫЕ ДАННЫЕ", "date": null, "isTest": true },
+      "vacancies": { "value": 15, "source": "ТЕСТОВЫЕ ДАННЫЕ", "date": null, "isTest": true }
+    },
+    "astana": {
+      "salary": { "value": 430000, "source": "ТЕСТОВЫЕ ДАННЫЕ", "date": null, "isTest": true },
+      "vacancies": { "value": 74, "source": "ТЕСТОВЫЕ ДАННЫЕ", "date": null, "isTest": true }
+    }
+  },
+  "cook": {
+    "kokshetau": {
+      "salary": { "value": 210000, "source": "ТЕСТОВЫЕ ДАННЫЕ", "date": null, "isTest": true },
+      "vacancies": { "value": 14, "source": "ТЕСТОВЫЕ ДАННЫЕ", "date": null, "isTest": true }
+    },
+    "astana": {
+      "salary": { "value": 270000, "source": "ТЕСТОВЫЕ ДАННЫЕ", "date": null, "isTest": true },
+      "vacancies": { "value": 56, "source": "ТЕСТОВЫЕ ДАННЫЕ", "date": null, "isTest": true }
+    }
+  },
+  "police": {
+    "kokshetau": {
+      "salary": { "value": 310000, "source": "ТЕСТОВЫЕ ДАННЫЕ", "date": null, "isTest": true },
+      "vacancies": { "value": 3, "source": "ТЕСТОВЫЕ ДАННЫЕ", "date": null, "isTest": true }
+    },
+    "astana": {
+      "salary": { "value": 390000, "source": "ТЕСТОВЫЕ ДАННЫЕ", "date": null, "isTest": true },
+      "vacancies": { "value": 11, "source": "ТЕСТОВЫЕ ДАННЫЕ", "date": null, "isTest": true }
+    }
+  }
+}

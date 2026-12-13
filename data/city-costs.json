@@ -1,0 +1,10 @@
+{
+  "kokshetau": {
+    "rent1room": { "value": 120000, "source": "ТЕСТОВЫЕ ДАННЫЕ", "date": null, "isTest": true },
+    "transportMonth": { "value": 6000, "source": "ТЕСТОВЫЕ ДАННЫЕ", "date": null, "isTest": true }
+  },
+  "astana": {
+    "rent1room": { "value": 220000, "source": "ТЕСТОВЫЕ ДАННЫЕ", "date": null, "isTest": true },
+    "transportMonth": { "value": 9000, "source": "ТЕСТОВЫЕ ДАННЫЕ", "date": null, "isTest": true }
+  }
+}
