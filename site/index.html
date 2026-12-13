@@ -88,6 +88,44 @@
   <!-- ▲ block:lenta -->
 
   <!-- ▼ block:paths (Antigravity) -->
+  <section class="paths" id="paths" aria-labelledby="paths-title">
+    <div class="paths-inner">
+      <header class="paths-head">
+        <div class="paths-head-copy">
+          <div class="paths-tape" id="paths-tape">тестовые данные</div>
+          <h2 class="paths-title" id="paths-title">Что дальше: 3&nbsp;пути в&nbsp;Кокшетау</h2>
+          <p class="paths-lead" id="paths-lead"></p>
+        </div>
+        <div class="paths-head-actions">
+          <button type="button" class="paths-all-btn" id="paths-toggle-all" aria-pressed="false"></button>
+        </div>
+      </header>
+
+      <div class="paths-board" id="paths-board" aria-live="polite">
+        <div class="paths-rail" aria-hidden="true"></div>
+        <ol class="paths-list" id="paths-list"></ol>
+      </div>
+
+      <div class="paths-cta-wrap">
+        <button type="button" class="paths-cta" id="paths-talk">
+          <span class="paths-cta-main">
+            <span class="paths-cta-kicker" id="paths-cta-kicker"></span>
+            <span class="paths-cta-label" id="paths-cta-label"></span>
+            <span class="paths-cta-sub" id="paths-cta-sub"></span>
+          </span>
+          <span class="paths-cta-perf" aria-hidden="true"></span>
+          <span class="paths-cta-stub" aria-hidden="true">
+            <span class="paths-cta-stub-top" id="paths-cta-stub-top"></span>
+            <svg class="paths-cta-icon" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"/>
+              <path d="M9 11h6M9 14h4"/>
+            </svg>
+            <span class="paths-cta-stub-min" id="paths-cta-stub-min"></span>
+          </span>
+        </button>
+      </div>
+    </div>
+  </section>
   <!-- ▲ block:paths -->
 
   <!-- ▼ block:how (Claude) -->
@@ -171,7 +209,7 @@
 
   <!-- Лист «Талон на разговор» -->
   <!-- ▼ block:talon (Antigravity): id t-class, t-school, t-when, t-stamp, talk-go не менять, их использует app.js -->
-  <section class="sheet" id="sheet-talk" role="dialog" aria-modal="true" aria-labelledby="talk-h" hidden>
+  <section class="sheet talon-sheet" id="sheet-talk" role="dialog" aria-modal="true" aria-labelledby="talk-h" hidden>
     <div class="sheet-head">
       <div class="grab" aria-hidden="true"></div>
       <div class="sheet-bar">
@@ -181,29 +219,66 @@
         </button>
       </div>
     </div>
-    <p class="note" data-t="talkNote">Имя и телефон не нужны. Разговор проходит в школе или онлайн в группе, его организует профориентатор.</p>
-    <div class="ticket" id="ticket">
-      <div class="tn" id="t-num"></div>
-      <div class="tp" id="t-prof"></div>
-      <div class="fields fields--ticket">
-        <label class="f" for="t-grade">
-          <span data-t="grade">Класс</span>
-          <select id="t-grade">
-            <option value="9">9</option>
-            <option value="10" selected>10</option>
-            <option value="11">11</option>
-          </select>
-        </label>
-        <label class="f" for="t-school">
-          <span data-t="school">Школа №</span>
-          <input inputmode="numeric" id="t-school" placeholder="12" autocomplete="off">
-        </label>
+
+    <div class="ticket talon-ticket" id="ticket">
+      <div class="talon-top">
+        <div class="talon-meta">
+          <span class="talon-queue-label" id="talon-queue-label">ЭЛЕКТРОННАЯ ОЧЕРЕДЬ · КОКШЕТАУ</span>
+          <span class="talon-date" id="talon-date"></span>
+        </div>
+
+        <div class="talon-number-row">
+          <div class="tn talon-num" id="t-num"></div>
+          <div class="stampmark stampmark--ticket talon-stamp" id="t-stamp" aria-live="polite"></div>
+        </div>
+
+        <div class="tp talon-prof" id="t-prof"></div>
+        <hr class="talon-rule" aria-hidden="true">
+
+        <div class="talon-safety">
+          <p class="talon-safety-main" data-t="talkNote">Имя и телефон не нужны. Разговор проходит в школе или онлайн в группе, его организует профориентатор.</p>
+          <p class="talon-safety-fine" id="talon-safety-fine"></p>
+        </div>
       </div>
-      <div class="chips" id="t-when" role="group" aria-label="Удобное время"></div>
-      <div class="stampmark stampmark--ticket" id="t-stamp" aria-live="polite"></div>
+
+      <div class="talon-perf" aria-hidden="true">
+        <span class="talon-notch talon-notch--l"></span>
+        <span class="talon-perf-line"></span>
+        <span class="talon-perf-tag" id="talon-perf-tag">ЛИНИЯ ОТРЫВА</span>
+        <span class="talon-perf-line"></span>
+        <span class="talon-notch talon-notch--r"></span>
+      </div>
+
+      <p class="talon-torn-msg" id="talon-torn-msg" aria-live="polite" hidden></p>
+
+      <div class="talon-stub" id="talon-stub">
+        <div class="talon-stub-head" id="talon-stub-head">КОРЕШОК ДЛЯ ПРОФОРИЕНТАТОРА</div>
+        <div class="fields fields--ticket talon-fields">
+          <label class="f" for="t-grade">
+            <span data-t="grade">Класс</span>
+            <select id="t-grade">
+              <option value="9">9</option>
+              <option value="10" selected>10</option>
+              <option value="11">11</option>
+            </select>
+          </label>
+          <label class="f" for="t-school">
+            <span data-t="school">Школа №</span>
+            <input inputmode="numeric" id="t-school" placeholder="12" autocomplete="off">
+          </label>
+        </div>
+        <div class="talon-when-label" id="talon-when-label">Удобное время</div>
+        <div class="chips talon-chips" id="t-when" role="group" aria-label="Удобное время"></div>
+        <div class="talon-stub-foot" aria-hidden="true">
+          <span class="talon-barcode"></span>
+        </div>
+      </div>
     </div>
-    <button type="button" class="go" id="talk-go" data-t="take">Взять талон</button>
-    <p class="note note--mock" data-t="mock">В макете заявка никуда не отправляется.</p>
+
+    <div class="talon-actions">
+      <button type="button" class="go talon-go" id="talk-go" data-t="take">Взять талон</button>
+      <p class="note note--mock talon-mock" data-t="mock">В макете заявка никуда не отправляется.</p>
+    </div>
   </section>
   <!-- ▲ block:talon -->
 
