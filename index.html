@@ -179,7 +179,9 @@
   --stagger-line: 52ms;
   --feed-step: 3px;         /* один шаг мотора = ряд точек */
   --dur-cut: 200ms;         /* качок после ножа */
-  --stamp-wait: 160ms;      /* пауза перед большим штампом */
+  --stamp-wait: 160ms;
+  --dur-tear: 560ms;        /* старый чек оторвали: падает и исчезает */
+  --tear-wait: 120ms;       /* новая бумага пошла, пока старая ещё падает */      /* пауза перед большим штампом */
   --delay-astana: 110ms;    /* итого: 110 + 1900 + 160 + 360 ≈ 2,5 с, штамп ставится на ~2,2 с */
   --dur-vac-stamp: 260ms;
   --dur-stamp: 360ms;
@@ -531,6 +533,7 @@ h1 {
 #verdict.verdict--wait {
   opacity: 0;
   transform: translateY(4px);
+  transition: none; /* старый вывод прячем сразу, новый проявится после печати */
 }
 
 /* Нож отрезал чек: бумага чуть проседает и качается на щели */
@@ -544,6 +547,39 @@ h1 {
   35% { transform: translateY(3px) rotate(-0.7deg); }
   70% { transform: translateY(1px) rotate(0.35deg); }
   100% { transform: translateY(0) rotate(0); }
+}
+
+/* Оторванный старый чек: рывок вниз, потом падает с поворотом и тает */
+.torn {
+  position: absolute;
+  z-index: 6;
+  pointer-events: none;
+  transform-origin: 50% 0;
+  will-change: transform, opacity;
+  animation: torn-fall var(--dur-tear) cubic-bezier(0.45, 0, 0.7, 0.2) forwards;
+}
+
+.torn--kok { --tear-dir: -1; }
+.torn--ast { --tear-dir: 1; }
+
+.torn * {
+  animation: none !important;
+  transition: none !important;
+}
+
+.torn .vac-stamp {
+  opacity: 0.92;
+  transform: rotate(-3.5deg);
+}
+
+.torn .receipt--ast .vac-stamp {
+  transform: rotate(3deg);
+}
+
+@keyframes torn-fall {
+  0% { transform: translate(0, 0) rotate(0); opacity: 1; }
+  16% { transform: translate(0, 9px) rotate(calc(var(--tear-dir) * 1.2deg)); opacity: 1; }
+  100% { transform: translate(calc(var(--tear-dir) * 40px), 180px) rotate(calc(var(--tear-dir) * 10deg)); opacity: 0; }
 }
 
 /* Лампочка на принтере мигает, пока идёт печать */
@@ -3885,8 +3921,8 @@ label.f select:focus-visible {
         if (token !== printToken) return resolve(false);
         if (!started) started = now;
         const k = Math.min((now - started) / feedMs, 1);
-        // мотор разгоняется и тормозит, но двигается только целыми шагами
-        const eased = k < 0.5 ? 2 * k * k : 1 - Math.pow(-2 * k + 2, 2) / 2;
+        // мотор сразу тянет бумагу и плавно тормозит к концу, двигается только целыми шагами
+        const eased = 1 - Math.pow(1 - k, 1.7);
         const step = Math.floor((eased * height) / stepPx);
         if (step !== lastStep) {
           lastStep = step;
@@ -3919,6 +3955,55 @@ label.f select:focus-visible {
   }
 
   /* Главная функция «печати» двух чеков */
+  /* Старый чек отрывают по щели: делаем его копию, она падает и исчезает,
+     а под ней сразу начинает выходить новая бумага. */
+  function tearOff(box, stamp) {
+    if (reducedMotion()) return false;
+    const boxRect = box.getBoundingClientRect();
+    let torn = false;
+    [["#r-kok", "kok"], ["#r-ast", "ast"]].forEach(([sel, city]) => {
+      const rec = $(sel);
+      const reveal = rec.classList.contains("done")
+        ? rec.offsetHeight + 10
+        : parseFloat(rec.style.getPropertyValue("--reveal")) || 0;
+      if (reveal < 24) return; // почти ничего не напечатано, отрывать нечего
+      const r = rec.getBoundingClientRect();
+      const wrap = document.createElement("div");
+      wrap.className = "torn torn--" + city;
+      wrap.setAttribute("aria-hidden", "true");
+      wrap.style.left = r.left - boxRect.left + "px";
+      wrap.style.top = r.top - boxRect.top + "px";
+      wrap.style.width = r.width + "px";
+      // рваный край сверху: зубцы разной высоты, как настоящий отрыв о нож
+      const pts = [];
+      for (let x = 0; x <= r.width; x += 7) pts.push(`${x.toFixed(1)}px ${(x / 7) % 2 ? 1 + Math.random() * 2 : 4 + Math.random() * 3}px`);
+      pts.push(`100% 4px`, `100% ${reveal}px`, `0 ${reveal}px`);
+      wrap.style.clipPath = `polygon(${pts.join(",")})`;
+
+      const copy = rec.cloneNode(true);
+      copy.removeAttribute("id");
+      copy.querySelectorAll("[id]").forEach((el) => el.removeAttribute("id"));
+      copy.classList.remove("cut", "feeding");
+      copy.style.cssText = `width:${r.width}px;clip-path:none;transform:none;`;
+      wrap.appendChild(copy);
+
+      // большой штамп уезжает вместе с тем чеком, на котором стоит
+      if (stamp.classList.contains("on") && box.dataset.winner === (city === "kok" ? "kokshetau" : "astana")) {
+        const sc = stamp.cloneNode(true);
+        sc.removeAttribute("id");
+        const cs = getComputedStyle(stamp);
+        sc.style.cssText = `position:absolute;margin:0;right:auto;bottom:auto;left:${stamp.offsetLeft - (r.left - boxRect.left)}px;top:${stamp.offsetTop - (r.top - boxRect.top)}px;width:${stamp.offsetWidth}px;height:${stamp.offsetHeight}px;transform:${cs.transform};opacity:${cs.opacity};visibility:visible;`;
+        wrap.appendChild(sc);
+      }
+      box.appendChild(wrap);
+      const done = () => wrap.remove();
+      wrap.addEventListener("animationend", done, { once: true });
+      setTimeout(done, cssNum("--dur-tear", 560) + 200);
+      torn = true;
+    });
+    return torn;
+  }
+
   function printReceipts() {
     clearTimers();
     const t = T[lang];
@@ -3927,6 +4012,8 @@ label.f select:focus-visible {
     const stage = $("#stage");
     const a = calcCity("kokshetau");
     const b = calcCity("astana");
+    const tornNow = tearOff(box, stamp);
+    const tearWait = tornNow ? cssNum("--tear-wait", 120) : 0;
 
     stage.setAttribute("aria-busy", "true");
     box.classList.remove("printed");
@@ -3950,8 +4037,8 @@ label.f select:focus-visible {
     const printed = reducedMotion()
       ? Promise.resolve(showAllAtOnce())
       : Promise.all([
-          printOne($("#r-kok"), 0, token),
-          printOne($("#r-ast"), cssNum("--delay-astana", 90), token),
+          printOne($("#r-kok"), tearWait, token),
+          printOne($("#r-ast"), tearWait + cssNum("--delay-astana", 90), token),
         ]);
     printed.then(() => { if (token === printToken) box.classList.remove("printing"); });
 
