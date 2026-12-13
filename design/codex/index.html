@@ -1,0 +1,262 @@
+<!doctype html>
+<html lang="ru">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Сколько остаётся?</title>
+<style>
+*{box-sizing:border-box}
+:root{--ink:#152527;--gold:#ffca53;--paper:#fffbed;--mono:Consolas,'Courier New',monospace}
+body{margin:0;background:radial-gradient(ellipse at 45% 35%,#245266,#0c293b 85%);min-height:100vh;color:var(--paper);font:16px Arial,sans-serif}
+body:before,.paper:before{content:'';position:absolute;inset:0;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='144' height='144'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.79' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Cpath fill='%23fff' filter='url(%23n)' d='M0 0h144v144H0z'/%3E%3C/svg%3E");pointer-events:none;opacity:.11}
+body:before{position:fixed}
+button,select,input{font:inherit;color:inherit}button,select{cursor:pointer}button{background:none;border:none;min-height:44px;font-weight:bold}button:active{translate:0 2px}button:hover,select:hover{filter:brightness(1.1)}:focus-visible{outline:3px solid #fd9245;outline-offset:3px}
+svg{display:block;flex:none}header,.brand,.tools,.pick,#custom,.action,nav,.flag,.foot,.row,.actions{display:flex;align-items:center}
+header{max-width:1120px;margin:auto;padding:18px 30px;gap:24px}.brand{gap:12px;margin:0 auto 0 0;font-size:clamp(23px,2.35vw,35px);letter-spacing:-.055em}.brand svg{color:var(--gold);transform:rotate(-7deg)}
+.flag{font:14px var(--mono);gap:8px}.flag:before{content:'';width:8px;height:8px;border-radius:50%;background:var(--gold)}
+nav{gap:2px;border:1px solid #ffffff57;border-radius:8px;padding:3px}nav button{font-size:14px;border-radius:5px;min-height:34px;padding:0 12px}nav [aria-pressed=true]{background:var(--paper);color:var(--ink)}
+main{width:min(790px,94%);margin:clamp(0px,calc(10vh - 74px),60px) auto 0;padding-bottom:22px;text-align:center}
+.tools{justify-content:center;gap:12px;margin:4px auto 24px}.pick,#custom{position:relative;gap:10px;border:1px solid #ffffff80;border-radius:9px;height:47px;padding:0 17px}.pick{background:#0d293a}.pick svg{position:absolute;pointer-events:none}.pick svg:last-child{right:15px}.pick{padding:0}select{appearance:none;background:transparent;border:0;font-weight:bold;padding:0 48px;width:255px;height:100%;border-radius:9px}.pick svg:first-child{left:16px;color:var(--gold)}option{background:var(--paper);color:var(--ink)}#custom:hover,#custom.active{background:#ffffff20}#custom.active{border-color:var(--gold);color:var(--gold)}
+.pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(18px,3vw,44px);margin:0 6px}
+article{--print:#03695d;transform:rotate(-1.45deg);filter:drop-shadow(1px 3px 2px #04172466) drop-shadow(4px 14px 13px #03141e6b)}article+article{--print:#244d9d;transform:rotate(1.35deg)}
+.paper{position:relative;background:linear-gradient(94deg,#f2eddf, var(--paper) 13%,#f9f5e8 80%,#efeada);color:var(--ink);padding:24px 27px 23px;mask:linear-gradient(black,black) center/100% calc(100% - 12px) no-repeat,conic-gradient(from 135deg at top,black 90deg,transparent 0) top/12px 7px repeat-x,conic-gradient(from -45deg at bottom,black 90deg,transparent 0) bottom/12px 7px repeat-x;font:16px var(--mono)}
+.paper:before{opacity:.22;mix-blend-mode:multiply}.art{color:var(--print);width:100%;height:clamp(65px,calc(20vh - 78px),94px);margin:auto}
+h2{margin:6px 0 1px;text-transform:uppercase;font:bold 32px/1.1 var(--mono);letter-spacing:.035em;color:var(--print)}.job{font:600 17px Arial,sans-serif}
+.items{border-top:1.5px dashed;margin-top:14px;padding:10px 0;border-bottom:4px double}.row{justify-content:space-between;gap:6px;line-height:1.75}.row b{white-space:nowrap}.row span{text-align:left}.row i{border-bottom:1px dotted #15252770;flex:1;align-self:flex-end;margin-bottom:8px}
+.caption{font-weight:bold;letter-spacing:.065em;text-transform:uppercase;margin:13px 0 3px;font-size:15px}.amount{font:bold 42px/1.12 var(--mono);letter-spacing:-.065em;white-space:nowrap}.foot{justify-content:space-between;margin-top:15px;height:43px}.bars{height:32px;width:51%;background:repeating-linear-gradient(90deg,currentColor 0 2px,transparent 2px 4px,currentColor 4px 5px,transparent 5px 7px,currentColor 7px 11px,transparent 11px 13px,currentColor 13px 14px,transparent 14px 17px,currentColor 17px 20px,transparent 20px 21px,currentColor 21px 22px,transparent 22px 26px,currentColor 26px 28px,transparent 28px 29px)}
+.stamp{transform:rotate(-7deg);font:bold 14px/1.1 var(--mono);padding:5px 9px;text-transform:uppercase;border:2px solid;border-radius:4px;outline:1px solid;outline-offset:-5px;color:var(--print);opacity:.9}article+article .stamp{transform:rotate(6deg)}
+.action{justify-content:center;margin:30px auto 0;background:var(--gold);color:#17232a;box-shadow:0 4px #b47b1d,0 9px 18px #0016246b;padding:16px 25px;gap:12px;border-radius:11px;font-size:18px;letter-spacing:-.02em}.action:active{box-shadow:0 2px #b47b1d}
+dialog{width:min(430px,94vw);padding:24px;border:none;background:var(--paper);color:var(--ink);border-radius:12px}dialog::backdrop{background:#01131cc7}h3{margin:0 0 12px;font-size:23px}p{line-height:1.45;margin:12px 0}.fields{display:grid;grid-template-columns:1.3fr 1fr 1fr;gap:10px;align-items:center;font-size:14px}.fields input{min-width:0;border:1px solid #748284;border-radius:5px;padding:10px 4px;text-align:center;width:100%;font:16px var(--mono)}.actions{justify-content:space-between;gap:8px;margin-top:20px}dialog .action{margin:0;padding:12px 21px;font-size:16px}button svg{pointer-events:none}#close{margin-left:auto}small{display:block;line-height:1.45}
+@media(max-width:760px){.paper{padding:22px 15px}.row{font-size:14px}.amount{font-size:36px}.stamp{font-size:12px}.bars{width:45%}.action{font-size:16px}header{padding:15px;gap:12px}.flag{font-size:12px}}
+@media(max-width:620px){header{flex-wrap:wrap;justify-content:space-between;padding:14px 16px 0;gap:12px}.brand{order:3;width:100%;justify-content:center;font-size:clamp(26px,7.6vw,34px);gap:9px}.brand svg{width:30px}.flag{font-size:13px}nav button{min-height:38px}main{width:100%;margin:17px auto 0;padding:0 11px 18px}.tools{gap:8px;margin-bottom:23px}.pick,#custom{height:46px;font-size:14px}.pick{flex:1;max-width:240px;min-width:0}.pick svg:first-child{display:none}.pick svg:last-child{right:10px}select{width:100%;padding:0 30px 0 12px}#custom{padding:0 11px;gap:6px}.pair{gap:10px;margin:0 2px}article{transform:rotate(-.9deg)}article+article{transform:rotate(.9deg)}.paper{padding:22px 10px 24px}.art{height:clamp(47px,7vh,65px)}h2{font-size:clamp(19px,5.6vw,27px);margin:6px 0 3px}.job{font-size:14px;min-height:18px}.items{padding:12px 0;margin-top:10px;display:grid;gap:11px}.row{display:block;line-height:1.3}.row span{font:13px Arial,sans-serif;display:block;text-align:center}.row b{font-size:17px}.row i{display:none}.caption{font-size:12px;line-height:1.3;letter-spacing:0;margin:12px auto 5px;min-height:30px;max-width:120px}.amount{font-size:clamp(20px,6.5vw,32px)}.foot{height:auto;gap:14px;flex-direction:column-reverse;margin-top:15px}.bars{width:85%;height:24px}.stamp{font-size:12px;padding:6px 10px}.action{font-size:16px;line-height:1.3;margin-top:24px;padding:13px 18px;max-width:100%;text-wrap:balance}.action span{max-width:315px}.fields{font-size:13px;gap:6px}dialog{padding:18px}}
+@media(max-width:365px){#custom svg{display:none}.job{font-size:12px}.row span{font-size:12px}.paper{padding-inline:7px}.tools{font-size:13px}}
+@media(max-height:755px) and (max-width:620px){.items{gap:5px;padding:6px 0}.art{height:40px}.foot{gap:9px}.bars{height:16px}.paper{padding-block:16px}.tools{margin-bottom:15px}header{gap:5px}main{margin-top:10px}.action{margin-top:17px}}
+@media(prefers-reduced-motion:no-preference){.printing .paper{animation:feed .42s ease-out}.printing .amount{animation:roll .36s .12s both}.printing .stamp{animation:stamp .26s .37s both}@keyframes feed{from{clip-path:inset(0 0 85%);translate:0 -10px}to{clip-path:inset(0);translate:0 0}}@keyframes roll{from{opacity:0;translate:0 -14px}to{opacity:1;translate:0 0}}@keyframes stamp{0%{opacity:0;scale:1.6}65%{opacity:1;scale:.92}100%{scale:1}}}
+</style>
+<header>
+ <h1 class="brand"><svg width="35" height="40" viewBox="0 0 35 40" aria-hidden="true"><path fill="currentColor" d="M2 1l5 3 5-3 5 3 5-3 5 3 6-3v38l-6-3-5 3-5-3-5 3-5-3-5 3Z"/><path stroke="#152e3e" stroke-width="3" d="M9 12h17M9 17h17M17.5 17v12"/></svg><span id="title"></span></h1>
+ <span class="flag" id="flag"></span><nav aria-label="Қазақша / Русский"><button lang="kk" id="kk">Қаз</button><button lang="ru" id="ru">Рус</button></nav>
+</header>
+<main>
+ <div class="tools">
+  <label class="pick"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M8 7V4h8v3M2 12q10 4 20 0M12 13v4"/></svg><select id="profession"></select><svg width="16" height="10" viewBox="0 0 16 10" aria-hidden="true"><path d="m2 2 6 6 6-6" fill="none" stroke="currentColor" stroke-width="2"/></svg></label>
+  <button id="custom"><svg width="19" height="19" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M1 5h4m5 0h9M1 15h9m5 0h4"/><circle cx="7" cy="5" r="2.5"/><circle cx="13" cy="15" r="2.5"/></svg><span></span></button>
+ </div>
+ <section class="pair" aria-live="polite">
+  <article><div class="paper">
+   <svg class="art" viewBox="0 0 270 80" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round">
+    <circle cx="170" cy="28" r="20" stroke="none" fill="#e9a93b"/>
+    <path d="M10 58q31-4 53-21l16 3 25-17 9 2 13-13 15 12 8 1 19 16 11 2 11-8 17 9 12-4 28 18M65 57l42-22 7 1 12-24-2 19 7-5-4 13 11-7 25 21M55 56l34-12 10-11m3 21 10-11 5-1-2 7 11-7-7 11m21-13 10 10m30-4 13-5 21 13"/>
+    <path d="M5 59h260M44 64h35m7 0h63m19 0h39m8 0h21M61 69h42m9 0h26m12 0h34m-93 5h35m13 0h19M62 15q6-2 10 4 1-7 8-8m-33 13q5-1 8 3 1-5 6-6"/>
+    <g fill="currentColor" stroke="none"><path id="pine" d="M0 0l-6 16h3l-7 12h5l-8 13h11v5h4v-5h11L5 28h5L3 16h3Z" transform="translate(34 13)"/><use href="#pine" transform="translate(27 20) scale(.66)"/><use href="#pine" transform="translate(-3 30) scale(.49)"/><use href="#pine" transform="translate(205 7) scale(.88)"/><use href="#pine" transform="translate(189 22) scale(.63)"/><use href="#pine" transform="translate(235 30) scale(.49)"/></g>
+   </svg>
+  </div></article>
+  <article><div class="paper">
+   <svg class="art" viewBox="0 0 270 80" aria-hidden="true" stroke="currentColor" stroke-width="1.6" fill="none" stroke-linejoin="round" stroke-linecap="round">
+    <circle cx="135" cy="17" r="12.5" fill="#e9a93b" stroke="none"/>
+    <path d="M6 65h258M25 70h71m9 0h46m14 0h78m-148 5h89M16 65V54h10v11m0-1q25-5 40-29 5 16 26 29M64 38l6-19M44 64q15-10 22-29l-7 29m7-29 7 29M83 53V33l13-7v38m-8-26v13m4-16v21m5-9h10V21l9 5v38m-5-36v31M125 64h20m-16 0q8-24-10-47 16 26 32 0-18 23-10 47m-17-46q12 30 11 45 0-18 11-45m-17 15h12m-10 5h8m-8 5h8m-9 13h10M156 64V42h11v22m-5-17v11m5-2V23l15 7v34m-10-33v25m5-23v25m9 6V15l13 5v44m-8-43v38m4-36v36m8 5V32l9-5v37m-5-28v21m6 6 17-23 21 24m-21-24 6 24m-16-7h24M32 28h22m-13-5h18M220 19h26m-14-5h8"/>
+   </svg>
+  </div></article>
+ </section>
+ <button class="action" id="talk"><svg width="25" height="25" viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a9 9 0 0 1-12.5 8.3L3 21l1.4-5A9 9 0 1 1 21 11.5Z"/><path stroke-linecap="round" d="M8 12h.1m4 0h.1m4 0h.1"/></svg><span></span></button>
+</main>
+<dialog id="editor" aria-labelledby="editTitle"><form id="form"><h3 id="editTitle"></h3><p id="hint"></p><div class="fields"></div><p id="invalid" role="alert"></p><div class="actions"><button type="button" id="reset"></button><button type="button" id="cancel"></button><button class="action" id="apply"></button></div></form></dialog>
+<dialog id="booking" aria-labelledby="person"><h3 id="person"></h3><p id="message"></p><button class="action" id="close"></button></dialog>
+<script>
+// приблизительно, проверить по официальному калькулятору РК
+const DEFAULT_NET_RATIO = 0.8;
+
+// Разница двух остатков может достигать трёх сумм: зарплаты и двух расходов.
+const MAX_AMOUNT = Math.floor(Number.MAX_SAFE_INTEGER / 3);
+
+function readNumber(value) {
+  if (typeof value === 'string') {
+    const text = value.trim();
+    if (text.length > 64) return null;
+    // Принимаем «123 456,50», но не «12 34», «1e5» или «500abc».
+    if (!/^[+-]?(?:\d+|\d{1,3}(?:[ \u00a0\u202f]\d{3})+)(?:[.,]\d+)?$/.test(text)) return null;
+    value = Number(text.replace(/\s/g, '').replace(',', '.'));
+  }
+  return Number.isFinite(value) ? value : null;
+}
+
+function amount(value) {
+  const number = readNumber(value);
+  if (number === null || number < 0 || number > MAX_AMOUNT) return null;
+  return Math.round(number) || 0;
+}
+
+function netSalary(gross, netRatio = DEFAULT_NET_RATIO) {
+  const ratio = readNumber(netRatio);
+  const valid = ratio !== null && ratio >= 0 && ratio <= 1;
+  return Math.round((amount(gross) ?? 0) * (valid ? ratio : DEFAULT_NET_RATIO)) || 0;
+}
+
+function calcLeft(input) {
+  const net = netSalary(input?.salary, input?.netRatio);
+  const rent = amount(input?.rent) ?? 0;
+  const transport = amount(input?.transport) ?? 0;
+  return { net, rent, transport, left: net - rent - transport };
+}
+
+function compareCities(professionId, data, overrides) {
+  const professions = data?.professions;
+  if (typeof professionId !== 'string' || !professions ||
+      !Object.prototype.hasOwnProperty.call(professions, professionId)) return null;
+
+  function receipt(city) {
+    const job = professions[professionId]?.[city];
+    const costs = data?.cityCosts?.[city];
+    const custom = overrides?.[city];
+    // Пустое поле возвращает исходное значение, а ноль заменяет его.
+    const salary = amount(custom?.salary) ?? amount(job?.salary?.value);
+    const rent = amount(custom?.rent) ?? amount(costs?.rent1room?.value);
+    const transport = amount(custom?.transport) ?? amount(costs?.transportMonth?.value);
+    const vacancies = amount(job?.vacancies?.value);
+    if ([salary, rent, transport, vacancies].includes(null)) return null;
+
+    const totals = calcLeft({ salary, rent, transport, netRatio: overrides?.netRatio });
+    return { salary, vacancies, ...totals };
+  }
+
+  const kokshetau = receipt('kokshetau');
+  const astana = receipt('astana');
+  if (!kokshetau || !astana) return null;
+  return { kokshetau, astana, difference: astana.left - kokshetau.left };
+}
+
+const formatter = new Intl.NumberFormat('ru-RU');
+
+function formatTenge(value) {
+  const rounded = Math.round(readNumber(value) ?? 0);
+  const safe = Number.isSafeInteger(rounded) ? rounded : 0;
+  return formatter.format(safe || 0).replace(/\s/g, ' ') + ' ₸';
+}
+const data = {"professions":{"nurse":{"kokshetau":{"salary":{"value":240000,"source":"ТЕСТОВЫЕ ДАННЫЕ","date":null,"isTest":true},"vacancies":{"value":12,"source":"ТЕСТОВЫЕ ДАННЫЕ","date":null,"isTest":true}},"astana":{"salary":{"value":320000,"source":"ТЕСТОВЫЕ ДАННЫЕ","date":null,"isTest":true},"vacancies":{"value":48,"source":"ТЕСТОВЫЕ ДАННЫЕ","date":null,"isTest":true}}},"teacher":{"kokshetau":{"salary":{"value":300000,"source":"ТЕСТОВЫЕ ДАННЫЕ","date":null,"isTest":true},"vacancies":{"value":9,"source":"ТЕСТОВЫЕ ДАННЫЕ","date":null,"isTest":true}},"astana":{"salary":{"value":400000,"source":"ТЕСТОВЫЕ ДАННЫЕ","date":null,"isTest":true},"vacancies":{"value":36,"source":"ТЕСТОВЫЕ ДАННЫЕ","date":null,"isTest":true}}},"electrician":{"kokshetau":{"salary":{"value":280000,"source":"ТЕСТОВЫЕ ДАННЫЕ","date":null,"isTest":true},"vacancies":{"value":7,"source":"ТЕСТОВЫЕ ДАННЫЕ","date":null,"isTest":true}},"astana":{"salary":{"value":420000,"source":"ТЕСТОВЫЕ ДАННЫЕ","date":null,"isTest":true},"vacancies":{"value":31,"source":"ТЕСТОВЫЕ ДАННЫЕ","date":null,"isTest":true}}},"welder":{"kokshetau":{"salary":{"value":350000,"source":"ТЕСТОВЫЕ ДАННЫЕ","date":null,"isTest":true},"vacancies":{"value":6,"source":"ТЕСТОВЫЕ ДАННЫЕ","date":null,"isTest":true}},"astana":{"salary":{"value":470000,"source":"ТЕСТОВЫЕ ДАННЫЕ","date":null,"isTest":true},"vacancies":{"value":22,"source":"ТЕСТОВЫЕ ДАННЫЕ","date":null,"isTest":true}}},"programmer":{"kokshetau":{"salary":{"value":400000,"source":"ТЕСТОВЫЕ ДАННЫЕ","date":null,"isTest":true},"vacancies":{"value":4,"source":"ТЕСТОВЫЕ ДАННЫЕ","date":null,"isTest":true}},"astana":{"salary":{"value":650000,"source":"ТЕСТОВЫЕ ДАННЫЕ","date":null,"isTest":true},"vacancies":{"value":83,"source":"ТЕСТОВЫЕ ДАННЫЕ","date":null,"isTest":true}}},"accountant":{"kokshetau":{"salary":{"value":290000,"source":"ТЕСТОВЫЕ ДАННЫЕ","date":null,"isTest":true},"vacancies":{"value":15,"source":"ТЕСТОВЫЕ ДАННЫЕ","date":null,"isTest":true}},"astana":{"salary":{"value":430000,"source":"ТЕСТОВЫЕ ДАННЫЕ","date":null,"isTest":true},"vacancies":{"value":74,"source":"ТЕСТОВЫЕ ДАННЫЕ","date":null,"isTest":true}}},"cook":{"kokshetau":{"salary":{"value":210000,"source":"ТЕСТОВЫЕ ДАННЫЕ","date":null,"isTest":true},"vacancies":{"value":14,"source":"ТЕСТОВЫЕ ДАННЫЕ","date":null,"isTest":true}},"astana":{"salary":{"value":270000,"source":"ТЕСТОВЫЕ ДАННЫЕ","date":null,"isTest":true},"vacancies":{"value":56,"source":"ТЕСТОВЫЕ ДАННЫЕ","date":null,"isTest":true}}},"police":{"kokshetau":{"salary":{"value":310000,"source":"ТЕСТОВЫЕ ДАННЫЕ","date":null,"isTest":true},"vacancies":{"value":3,"source":"ТЕСТОВЫЕ ДАННЫЕ","date":null,"isTest":true}},"astana":{"salary":{"value":390000,"source":"ТЕСТОВЫЕ ДАННЫЕ","date":null,"isTest":true},"vacancies":{"value":11,"source":"ТЕСТОВЫЕ ДАННЫЕ","date":null,"isTest":true}}}},"cityCosts":{"kokshetau":{"rent1room":{"value":120000,"source":"ТЕСТОВЫЕ ДАННЫЕ","date":null,"isTest":true},"transportMonth":{"value":6000,"source":"ТЕСТОВЫЕ ДАННЫЕ","date":null,"isTest":true}},"astana":{"rent1room":{"value":220000,"source":"ТЕСТОВЫЕ ДАННЫЕ","date":null,"isTest":true},"transportMonth":{"value":9000,"source":"ТЕСТОВЫЕ ДАННЫЕ","date":null,"isTest":true}}}};
+const names = {"ru":{"nurse":"Медсестра","teacher":"Учитель","electrician":"Электрик","welder":"Сварщик","programmer":"Программист","accountant":"Бухгалтер","cook":"Повар","police":"Полицейский"},"kk":{"nurse":"Мейіргер","teacher":"Мұғалім","electrician":"Электрші","welder":"Дәнекерлеуші","programmer":"Бағдарламашы","accountant":"Бухгалтер","cook":"Аспаз","police":"Полиция қызметкері"}};
+const find = selector => document.querySelector(selector);
+const cities = ['kokshetau','astana'];
+const fields = ['salary','rent','transport'];
+const picker = find('#profession');
+const editor = find('#editor');
+const booking = find('#booking');
+const phrases = {
+  ru: { title:'Сколько остаётся?', flag:'Тестовые данные', custom:'Свои цифры', choose:'Выбери профессию',
+    cities:['Кокшетау','Астана'], labels:['Зарплата на руки','Аренда 1-комн.','Проезд'], total:'Остаётся в месяц',
+    salary:'До налогов', hint:'Укажи суммы за месяц в ₸. Живёшь с родителями? Введи 0 за аренду. На руки считаем примерно 80% зарплаты.',
+    invalid:'Введи сумму от 0 до 99 999 999 ₸.',reset:'Сбросить',cancel:'Отмена',apply:'Применить',close:'Закрыть',
+    message:'В пробной версии запись ещё не открыта. Вот с чего можно начать разговор: «Как прошёл ваш первый день на работе?»',
+    forms:['медсестрой','учителем','электриком','сварщиком','программистом','бухгалтером','поваром','полицейским'] },
+  kk: { title:'Қанша қалады?',flag:'Сынақ деректері',custom:'Өз сомаларым',choose:'Мамандықты таңда',
+    cities:['Көкшетау','Астана'],labels:['Қолға тиетін сома','1 бөлмелі пәтер','Жолақы'],total:'Айына қалатын сома',
+    salary:'Салыққа дейін',hint:'Айлық соманы теңгемен жаз. Ата-анаңмен тұрсаң, пәтерақыға 0 деп жаз. Қолға жалақының шамамен 80%-ы тиеді деп есептейміз.',
+    invalid:'0 мен 99 999 999 ₸ аралығындағы соманы жаз.',reset:'Қалпына келтіру',cancel:'Бас тарту',apply:'Есептеу',close:'Жабу',
+    message:'Сынақ нұсқасында кездесуге жазылу әзірге мүмкін емес. Әңгімені «Алғашқы жұмыс күніңіз қалай өтті?» деген сұрақтан бастауға болады.',
+    forms:['мейіргермен','мұғаліммен','электршімен','дәнекерлеушімен','бағдарламашымен','бухгалтермен','аспазбен','полиция қызметкерімен'] }
+};
+let language = 'ru';
+let job = 'teacher';
+const edits = {};
+const papers = document.querySelectorAll('.paper');
+for (const paper of papers) {
+  paper.insertAdjacentHTML('beforeend', `<h2></h2><div class="job"></div><div class="items"></div>
+    <div class="caption"></div><div class="amount"></div><div class="foot"><div class="bars"></div><div class="stamp"></div></div>`);
+}
+
+function printChecks() {
+  const text = phrases[language];
+  const result = compareCities(job, data, edits[job]);
+  const form = text.forms[Object.keys(names[language]).indexOf(job)];
+  find('#talk span').textContent = language === 'ru' ? `Поговорить 15 минут с ${form} из Кокшетау` : `Көкшетаудағы ${form} 15 минут сөйлесу`;
+  find('#custom').classList.toggle('active', Boolean(edits[job]));
+  papers.forEach((paper,index) => {
+    const receipt = result[cities[index]];
+    paper.querySelector('h2').textContent = text.cities[index];
+    paper.querySelector('.job').textContent = names[language][job];
+    paper.querySelector('.items').innerHTML = [receipt.net, receipt.rent, receipt.transport].map((value,row) => {
+      const sign = row && value ? '−' : '';
+      return `<div class="row"><span>${text.labels[row]}</span><i></i><b>${sign}${formatTenge(value)}</b></div>`;
+    }).join('');
+    paper.querySelector('.caption').textContent = text.total;
+    paper.querySelector('.amount').textContent = formatTenge(receipt.left);
+    paper.querySelector('.stamp').textContent = language === 'kk' ? `${receipt.vacancies} бос орын` : `Вакансий: ${receipt.vacancies}`;
+  });
+  fitAmounts();
+  const pair = find('.pair');
+  pair.classList.remove('printing');
+  void pair.offsetWidth;
+  pair.classList.add('printing');
+}
+
+function fitAmounts() {
+  for (const total of document.querySelectorAll('.amount')) {
+    total.style.fontSize = '';
+    if (total.scrollWidth > total.clientWidth) {
+      total.style.fontSize = Math.floor(parseFloat(getComputedStyle(total).fontSize) * total.clientWidth / total.scrollWidth) + 'px';
+    }
+  }
+}
+function translate(lang) {
+  language = document.documentElement.lang = lang;
+  const text = phrases[lang];
+  document.title = text.title;
+  for (const id of ['title','flag','hint','reset','cancel','apply','close','message']) find('#'+id).textContent = text[id];
+  for (const id of ['ru','kk']) find('#'+id).setAttribute('aria-pressed', id === lang);
+  find('#custom span').textContent = find('#editTitle').textContent = text.custom;
+  picker.setAttribute('aria-label',text.choose);
+  picker.replaceChildren(...Object.entries(names[lang]).map(([id,name]) => new Option(name,id)));
+  picker.value = job;
+  printChecks();
+}
+find('#custom').onclick = () => {
+  const text = phrases[language];
+  const base = compareCities(job,data);
+  const grid = find('.fields');
+  grid.innerHTML = `<span></span><b>${text.cities[0]}</b><b>${text.cities[1]}</b>`;
+  fields.forEach((key,index) => {
+    const label = index ? text.labels[index] : text.salary;
+    grid.insertAdjacentHTML('beforeend',`<span>${label}</span>`);
+    cities.forEach((city,number) => {
+      const input = document.createElement('input');
+      input.inputMode = 'decimal';
+      input.name = city + key;
+      input.setAttribute('aria-label',`${text.cities[number]}: ${label}`);
+      input.placeholder = base[city][key];
+      input.value = edits[job]?.[city]?.[key] ?? '';
+      grid.append(input);
+    });
+  });
+  find('#invalid').textContent = '';
+  editor.showModal();
+};
+find('#form').onsubmit = event => {
+  event.preventDefault();
+  const numbers = {};
+  for (const city of cities) {
+    for (const key of fields) {
+      const input = event.target.elements[city+key];
+      if (!input.value.trim()) continue;
+      const value = amount(input.value);
+      if (value === null || value > 99999999) {
+        find('#invalid').textContent = phrases[language].invalid;
+        input.focus();
+        return;
+      }
+      if (!numbers[city]) numbers[city] = {};
+      numbers[city][key] = value;
+    }
+  }
+  edits[job] = Object.keys(numbers).length ? numbers : null;
+  editor.close();
+  printChecks();
+};
+find('#reset').onclick = () => { delete edits[job]; editor.close(); printChecks(); };
+find('#cancel').onclick = () => editor.close();
+find('#talk').onclick = () => { find('#person').textContent = find('#talk span').textContent; booking.showModal(); };
+find('#close').onclick = () => booking.close();
+picker.onchange = () => { job = picker.value; printChecks(); };
+find('#kk').onclick = () => translate('kk');
+find('#ru').onclick = () => translate('ru');
+window.addEventListener('resize',fitAmounts);
+translate('ru');
+</script>
+</html>
