@@ -215,9 +215,9 @@
       <div class="row r-line" style="--i:5"><span class="row-label">${t.rent}</span><span class="row-dots" aria-hidden="true"></span><span class="row-val row-val--neg">${fmt(-r.rent)}</span></div>
       <div class="row r-line" style="--i:6"><span class="row-label">${t.trans}</span><span class="row-dots" aria-hidden="true"></span><span class="row-val row-val--neg">${fmt(-r.tr)}</span></div>
       <hr class="r-hr r-hr--double r-line" style="--i:7">
-      <div class="total r-line" style="--i:7"><small>${t.left}</small><b data-to="${r.left}">${reducedMotion() ? fmt(r.left) : "0"}&nbsp;₸</b></div>
+      <div class="total r-line" style="--i:7"><small>${t.left}</small><b data-to="${r.left}" data-notype>${reducedMotion() ? fmt(r.left) : "0"}&nbsp;₸</b></div>
       <div class="r-lower r-line" style="--i:8">
-        <div class="vac-stamp">${t.vacStamp(r.vac)}</div>
+        <div class="vac-stamp" data-notype>${t.vacStamp(r.vac)}</div>
         <div class="barcode" aria-hidden="true"></div>
       </div>
       <div class="r-foot r-line" style="--i:9">* ${t.net}</div>
@@ -242,6 +242,92 @@
       else el.textContent = fmt(target) + "\u00a0₸";
     }
     requestAnimationFrame(step);
+  }
+
+  /* ---------- Печать по буквам: лента выходит рывками, строка набирается слева направо ---------- */
+  let printToken = 0;
+  const cssNum = (name, fallback) => {
+    const v = parseFloat(getComputedStyle(document.documentElement).getPropertyValue(name));
+    return Number.isFinite(v) ? v : fallback;
+  };
+
+  function printOne(rec, delay, token) {
+    return new Promise((resolve) => {
+      const lines = [...rec.querySelectorAll(".r-line")];
+      const recTop = rec.getBoundingClientRect().top;
+      // Замеряем строки ДО того, как спрятать текст, и фиксируем высоту, чтобы ничего не прыгало
+      const bottoms = lines.map((l) => {
+        const box = l.getBoundingClientRect();
+        l.style.minHeight = box.height + "px";
+        return Math.ceil(box.bottom - recTop + 4);
+      });
+      // Текст каждой строки снимаем и потом печатаем обратно по буквам.
+      // [data-notype] не печатается: итог докручивается, штамп ставится.
+      const jobs = lines.map((l) => {
+        const walker = document.createTreeWalker(l, NodeFilter.SHOW_TEXT, {
+          acceptNode: (n) => (n.parentElement.closest("[data-notype]") ? NodeFilter.FILTER_REJECT : NodeFilter.FILTER_ACCEPT),
+        });
+        const nodes = [];
+        let n;
+        while ((n = walker.nextNode())) {
+          if (n.nodeValue.trim()) { nodes.push([n, n.nodeValue]); n.nodeValue = ""; }
+        }
+        return nodes;
+      });
+
+      rec.classList.remove("done", "feeding");
+      rec.style.setProperty("--reveal", "0px");
+      void rec.offsetWidth;
+      rec.classList.add("feeding");
+
+      const tickMs = cssNum("--print-tick", 16);
+      const perTick = cssNum("--print-chars", 2);
+      const linePause = cssNum("--print-line-pause", 45);
+      let li = 0;
+
+      const nextLine = () => {
+        if (token !== printToken) return resolve(false);
+        if (li >= lines.length) {
+          rec.classList.remove("feeding");
+          rec.classList.add("done");
+          return resolve(true);
+        }
+        const line = lines[li];
+        const nodes = jobs[li];
+        rec.style.setProperty("--reveal", bottoms[li] + "px"); // рывок бумаги
+        line.classList.add("on");
+        const total = line.querySelector("[data-to]");
+        if (total) rollTotal(total);
+        li += 1;
+
+        let ni = 0;
+        let ci = 0;
+        const tick = () => {
+          if (token !== printToken) return resolve(false);
+          let budget = perTick;
+          while (budget > 0 && ni < nodes.length) {
+            const [node, full] = nodes[ni];
+            ci += 1;
+            node.nodeValue = full.slice(0, ci);
+            budget -= 1;
+            if (ci >= full.length) { ni += 1; ci = 0; }
+          }
+          if (ni < nodes.length) timers.push(setTimeout(tick, tickMs));
+          else timers.push(setTimeout(nextLine, linePause));
+        };
+        tick();
+      };
+      timers.push(setTimeout(nextLine, delay));
+    });
+  }
+
+  function showAllAtOnce() {
+    document.querySelectorAll(".receipt").forEach((rec) => {
+      rec.classList.remove("feeding");
+      rec.classList.add("done");
+      rec.querySelectorAll(".r-line").forEach((l) => l.classList.add("on"));
+    });
+    document.querySelectorAll(".total b").forEach(rollTotal);
   }
 
   /* Главная функция «печати» двух чеков */
@@ -269,17 +355,24 @@
       box.classList.add("printed");
     });
 
+    const token = ++printToken;
+    const verdictEl = $("#verdict");
+    verdictEl.classList.add("verdict--wait");
+    const printed = reducedMotion()
+      ? Promise.resolve(showAllAtOnce())
+      : Promise.all([
+          printOne($("#r-kok"), 60, token),
+          printOne($("#r-ast"), 60 + cssNum("--delay-astana", 110), token),
+        ]);
+
     if (!a || !b) {
       stamp.style.visibility = "hidden";
-      $("#verdict").textContent = t.noData;
+      verdictEl.textContent = t.noData;
+      verdictEl.classList.remove("verdict--wait");
       stage.setAttribute("aria-busy", "false");
       return;
     }
 
-    const rollDelay = reducedMotion() ? 0 : 380;
-    timers.push(setTimeout(() => {
-      document.querySelectorAll(".total b").forEach(rollTotal);
-    }, rollDelay));
 
     /* Вывод словами и круглый штамп разницы: только факты, без оценок */
     const diff = a.left - b.left;
@@ -295,11 +388,14 @@
       box.dataset.winner = winner;
       stamp.style.visibility = "visible";
       stamp.innerHTML = `${t.more}<br>${fmt(Math.abs(diff))}&nbsp;₸`;
-      const stampDelay = reducedMotion() ? 0 : 820;
-      timers.push(setTimeout(() => {
-        stamp.classList.add("on");
-        stage.setAttribute("aria-busy", "false");
-      }, stampDelay));
+      printed.then(() => {
+        if (token !== printToken) return;
+        verdictEl.classList.remove("verdict--wait");
+        timers.push(setTimeout(() => {
+          stamp.classList.add("on");
+          stage.setAttribute("aria-busy", "false");
+        }, reducedMotion() ? 0 : 160));
+      });
       verdictParts.push(t.vMoney(t.cityIn[winner], fmt(Math.abs(diff)) + "\u00a0₸"));
     }
 
@@ -316,7 +412,11 @@
     $("#cta-text").textContent = t.cta(lang === "ru" ? p.ruWith : p.kkWith);
 
     if (Math.abs(diff) < 5000) {
-      stage.setAttribute("aria-busy", "false");
+      printed.then(() => {
+        if (token !== printToken) return;
+        verdictEl.classList.remove("verdict--wait");
+        stage.setAttribute("aria-busy", "false");
+      });
     }
   }
 

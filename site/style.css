@@ -165,6 +165,10 @@
   --dur-feed: 540ms;
   --dur-line: 220ms;
   --stagger-line: 52ms;
+  --dur-feed-step: 140ms;   /* один рывок подачи бумаги на строку */
+  --print-tick: 16ms;       /* шаг печатающей головки */
+  --print-chars: 2;         /* сколько букв за шаг */
+  --print-line-pause: 45ms; /* пауза между строками */
   --delay-astana: 110ms;
   --dur-vac-stamp: 260ms;
   --dur-stamp: 360ms;
@@ -480,8 +484,16 @@ h1 {
   padding: 14px clamp(8px, 2.4vw, 20px) 14px;
   border-radius: 2px 2px 0 0;
   box-shadow: 0 14px 22px -9px rgba(22, 36, 29, 0.34), 0 1px 0 rgba(255, 255, 255, 0.7) inset;
-  transform: translateY(-104%);
-  will-change: transform;
+  /* Печать: видна только уже «вышедшая» часть ленты, --reveal двигает app.js */
+  clip-path: inset(0 -40px calc(100% - var(--reveal, 0px)) -40px);
+}
+
+.receipt.feeding {
+  transition: clip-path var(--dur-feed-step) var(--ease-print);
+}
+
+.receipt.done {
+  clip-path: inset(0 -40px -40px -40px);
 }
 
 .receipt--ast {
@@ -502,30 +514,23 @@ h1 {
 }
 
 /* Подача бумаги из щели (Главный вау-эффект: фаза 1 + построчная печать фаза 2) */
-.printed .receipt {
-  transform: translateY(0);
-  transition: transform var(--dur-feed) var(--ease-print);
-}
-
-.printed .clip:nth-child(2) .receipt {
-  transition-delay: var(--delay-astana);
-}
-
 .r-line {
   opacity: 0;
-  transform: translateY(-6px);
 }
 
-.printed .r-line {
+/* Вывод словами проявляется, когда чеки допечатаны */
+#verdict {
+  transition: opacity var(--dur-line) var(--ease-print), transform var(--dur-line) var(--ease-print);
+}
+
+#verdict.verdict--wait {
+  opacity: 0;
+  transform: translateY(4px);
+}
+
+.r-line.on {
   opacity: 1;
-  transform: translateY(0);
-  transition:
-    opacity var(--dur-line) var(--ease-print) calc(120ms + var(--i, 0) * var(--stagger-line)),
-    transform var(--dur-line) var(--ease-print) calc(120ms + var(--i, 0) * var(--stagger-line));
-}
-
-.printed .clip:nth-child(2) .r-line {
-  transition-delay: calc(120ms + var(--delay-astana) + var(--i, 0) * var(--stagger-line));
+  transition: opacity var(--dur-line) var(--ease-print);
 }
 
 /* Панорамы городов из site/assets/*.svg */
@@ -684,12 +689,12 @@ svg.city {
   transform: rotate(3deg) scale(1.32);
 }
 
-.printed .vac-stamp {
-  animation: vac-stamp-kok var(--dur-vac-stamp) var(--ease-stamp) 560ms forwards;
+.r-line.on .vac-stamp {
+  animation: vac-stamp-kok var(--dur-vac-stamp) var(--ease-stamp) 60ms forwards;
 }
 
-.printed .receipt--ast .vac-stamp {
-  animation: vac-stamp-ast var(--dur-vac-stamp) var(--ease-stamp) calc(560ms + var(--delay-astana)) forwards;
+.receipt--ast .r-line.on .vac-stamp {
+  animation: vac-stamp-ast var(--dur-vac-stamp) var(--ease-stamp) 60ms forwards;
 }
 
 @keyframes vac-stamp-kok {
@@ -1383,6 +1388,10 @@ label.f select:focus-visible {
   .r-line {
     transform: none !important;
     opacity: 1 !important;
+  }
+
+  .receipt {
+    clip-path: none !important;
   }
 
   .vac-stamp {
