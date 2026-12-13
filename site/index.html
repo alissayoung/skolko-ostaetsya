@@ -6,6 +6,10 @@
   <meta name="theme-color" content="#9dbcae">
   <title>Сколько остаётся. Кокшетау</title>
   <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="blocks/lenta.css">
+  <link rel="stylesheet" href="blocks/paths.css">
+  <link rel="stylesheet" href="blocks/talon.css">
+  <link rel="stylesheet" href="blocks/how.css">
 </head>
 <body>
   <div class="app" id="app">
@@ -78,6 +82,16 @@
       </div>
     </main>
   </div>
+
+  <!-- Блоки ниже первого экрана. Каждый агент правит ТОЛЬКО свой участок между метками. -->
+  <!-- ▼ block:lenta (Codex) -->
+  <!-- ▲ block:lenta -->
+
+  <!-- ▼ block:paths (Antigravity) -->
+  <!-- ▲ block:paths -->
+
+  <!-- ▼ block:how (Claude) -->
+  <!-- ▲ block:how -->
 
   <div class="sheet-bg" id="sheet-bg" hidden></div>
 
@@ -156,6 +170,7 @@
   </section>
 
   <!-- Лист «Талон на разговор» -->
+  <!-- ▼ block:talon (Antigravity): id t-class, t-school, t-when, t-stamp, talk-go не менять, их использует app.js -->
   <section class="sheet" id="sheet-talk" role="dialog" aria-modal="true" aria-labelledby="talk-h" hidden>
     <div class="sheet-head">
       <div class="grab" aria-hidden="true"></div>
@@ -190,7 +205,12 @@
     <button type="button" class="go" id="talk-go" data-t="take">Взять талон</button>
     <p class="note note--mock" data-t="mock">В макете заявка никуда не отправляется.</p>
   </section>
+  <!-- ▲ block:talon -->
 
   <script src="app.js"></script>
+  <script src="blocks/lenta.js"></script>
+  <script src="blocks/paths.js"></script>
+  <script src="blocks/talon.js"></script>
+  <script src="blocks/how.js"></script>
 </body>
 </html>

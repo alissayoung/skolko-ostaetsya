@@ -181,10 +181,10 @@
     return sign + abs.toLocaleString("ru-RU").replace(/\u00a0/g, "\u202f");
   }
 
-  function calcCity(cityKey) {
-    const job = SITE_DATA?.professions?.[profId]?.[cityKey];
+  function calcCity(cityKey, forProf = profId) {
+    const job = SITE_DATA?.professions?.[forProf]?.[cityKey];
     const costs = SITE_DATA?.["city-costs"]?.[cityKey];
-    const custom = ownByProf[profId]?.[cityKey];
+    const custom = ownByProf[forProf]?.[cityKey];
     if (!job || !costs) return null;
 
     const gross = custom && custom.sal !== undefined ? custom.sal : job.salary?.value;
@@ -409,10 +409,18 @@
   $("#keys").addEventListener("click", (e) => {
     const key = e.target.closest(".key");
     if (!key) return;
-    profId = key.dataset.id;
-    document.querySelectorAll(".key").forEach((b) => b.setAttribute("aria-pressed", String(b === key)));
-    printReceipts();
+    selectProf(key.dataset.id);
   });
+
+  function selectProf(id) {
+    if (!PROF_LIST.some((p) => p.id === id)) return;
+    profId = id;
+    document.querySelectorAll(".key").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.id === id)));
+    const active = document.querySelector('.key[aria-pressed="true"]');
+    if (active && active.scrollIntoView) active.scrollIntoView({ block: "nearest", inline: "center", behavior: reducedMotion() ? "auto" : "smooth" });
+    printReceipts();
+    emit();
+  }
 
   /* ---------- Переключение языка ---------- */
   function setLang(next) {
@@ -434,6 +442,7 @@
 
     drawKeys();
     printReceipts();
+    emit();
   }
 
   document.querySelectorAll("[data-lang]").forEach((btn) => {
@@ -579,6 +588,26 @@
     e.currentTarget.textContent = t.done;
     ticketNo += 1;
   });
+
+  /* ---------- Общий API для блоков ниже первого экрана (site/blocks/*.js) ----------
+     Блоки не трогают app.js: читают состояние через window.SKO и слушают событие "sko:change". */
+  function emit() {
+    document.dispatchEvent(new CustomEvent("sko:change", { detail: { lang, profId } }));
+  }
+
+  window.SKO = {
+    get lang() { return lang; },
+    get profId() { return profId; },
+    professions: PROF_LIST,          // [{ id, ru, kk, ruWith, kkWith }]
+    data: SITE_DATA,                 // professions, city-costs, i18n (все isTest: true)
+    calc: (cityKey, forProf) => calcCity(cityKey, forProf), // { gross, net, rent, tr, left, vac } | null
+    fmt,                             // 192000 -> "192 000", минус U+2212
+    reducedMotion,
+    selectProf: (id) => { selectProf(id); const s = $("#stage"); if (s) s.scrollIntoView({ behavior: reducedMotion() ? "auto" : "smooth", block: "center" }); },
+    openTalk: () => $("#cta").click(),
+    openOwn: () => $("#own").click(),
+    openHow: () => $("#how").click(),
+  };
 
   /* Старт */
   setLang("ru");
